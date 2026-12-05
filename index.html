@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>高考英语阅读核心词汇总表 · 升级刷词版</title>
+  <title>高考英语阅读核心词汇总表 · 徐博制作</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     :root {
       --bg-paper: #faf8f4;
       --bg-card: #ffffff;
+      --bg-nav: rgba(255, 255, 255, 0.96);
       --green-deep: #1b4332;
       --green-dark: #122e22;
       --green-soft: #e9f2ec;
@@ -21,6 +22,15 @@
       --border: #e5e1d8;
     }
 
+    body.theme-dark {
+      --bg-paper: #121715;
+      --bg-card: #1a211e;
+      --bg-nav: rgba(20, 26, 23, 0.96);
+      --ink: #e8ecea;
+      --ink-muted: #9aa69f;
+      --border: #2a342f;
+    }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -29,18 +39,31 @@
       color: var(--ink);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .font-serif-title {
       font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
     }
 
-    /* Hero Gradient */
     .hero-bg {
-      background: linear-gradient(135deg, #132f23 0%, #1b4332 55%, #23533f 100%);
+      background: linear-gradient(135deg, #0f261c 0%, #1b4332 52%, #245741 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 20%, rgba(228, 190, 115, 0.14), transparent 52%);
+      pointer-events: none;
     }
 
-    /* Blur Self-Test States */
+    .sticky-nav {
+      background: var(--bg-nav);
+      border-color: var(--border);
+    }
+
     body.mode-hide-zh .vocab-card:not(.is-revealed) .zh-blur-target {
       filter: blur(6px);
       user-select: none;
@@ -61,34 +84,56 @@
     .vocab-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease, background-color 0.16s ease;
     }
     .vocab-card:hover {
-      border-color: #b7c9be;
-      box-shadow: 0 3px 10px rgba(27, 67, 50, 0.06);
+      border-color: #9bb8a7;
+      box-shadow: 0 4px 14px rgba(27, 67, 50, 0.08);
+      transform: translateY(-1px);
     }
     .vocab-card.is-mastered {
-      background: #f5f9f6;
-      border-color: #c5dccd;
+      background: #f4f9f5;
+      border-color: #bdd7c6;
+      border-left: 3px solid #2d6a4f;
+    }
+    body.theme-dark .vocab-card.is-mastered {
+      background: #172720;
+      border-color: #2c4d3d;
     }
     .vocab-card.is-starred {
       border-color: #dfc084;
-      background: #fffdf8;
+      background: #fffcf4;
+      border-left: 3px solid #c9963b;
+    }
+    body.theme-dark .vocab-card.is-starred {
+      background: #242016;
+      border-color: #6f5626;
     }
     .vocab-card.is-hidden-by-filter {
       display: none !important;
     }
+    .vocab-card.is-speaking {
+      border-color: #c9963b;
+      box-shadow: 0 0 0 2px rgba(201, 150, 59, 0.22);
+    }
 
-    /* Sticky nav active pill */
+    .card-en { color: var(--ink); }
+    .card-zh { color: var(--ink-muted); }
+
     .nav-pill.active {
       background: var(--gold-light);
       color: var(--green-deep);
       border-color: var(--gold-border);
       font-weight: 600;
     }
+    body.theme-dark .nav-pill { color: #c4cec9; }
+    body.theme-dark .nav-pill.active {
+      background: #2f2818;
+      color: #f3d48c;
+      border-color: #6b5323;
+    }
 
-    /* Toast */
     #toast {
       transition: opacity 0.22s ease, transform 0.22s ease;
     }
@@ -103,13 +148,12 @@
       pointer-events: none;
     }
 
-    /* Print Styles */
     @media print {
       @page {
         size: A4 portrait;
         margin: 10mm 10mm 12mm 10mm;
       }
-      body {
+      body, body.theme-dark {
         background: #ffffff !important;
         color: #111111 !important;
         font-size: 9.5pt;
@@ -154,6 +198,7 @@
         border: 1px solid #d5d5d5 !important;
         box-shadow: none !important;
         background: #ffffff !important;
+        transform: none !important;
       }
       .card-actions, .tip-panel, .tip-toggle-btn {
         display: none !important;
@@ -162,11 +207,9 @@
         filter: none !important;
         opacity: 1 !important;
       }
-      /* Print Mode: Unmastered / Starred Only */
       body.print-unmastered .vocab-card.is-mastered:not(.is-starred) {
         display: none !important;
       }
-      /* Print Mode: Dictation (Hide Chinese + blank line) */
       body.print-dictation .zh-blur-target {
         color: transparent !important;
         border-bottom: 1px dashed #888 !important;
@@ -183,7 +226,7 @@
 
   <!-- Hero Header -->
   <header class="hero-bg text-white py-8 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto">
+    <div class="max-w-7xl mx-auto relative z-10">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p class="text-xs tracking-[0.22em] uppercase text-[#e4be73] font-semibold mb-1.5">
@@ -195,9 +238,13 @@
           <p class="text-sm sm:text-base text-[#e4be73] mt-1.5 font-medium">
             题干词 · 时间线 · 主题词 · 基础词（交互刷词升级版）
           </p>
+          <p class="text-xs text-white/85 mt-1.5 flex items-center gap-2">
+            <span class="inline-block px-2 py-0.5 rounded bg-white/10 border border-white/15">整理与制作：徐博</span>
+          </p>
         </div>
+
         <!-- Progress Summary Card -->
-        <div class="no-print bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-3 min-w-[230px]">
+        <div class="no-print bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-3 min-w-[240px]">
           <div class="flex items-center justify-between text-xs text-white/85 mb-1.5">
             <span>学习进度</span>
             <span id="progress-text" class="font-semibold text-[#f3d48c]">0 / 852 词</span>
@@ -213,39 +260,38 @@
       </div>
 
       <p class="text-xs sm:text-sm text-white/80 mt-4 max-w-4xl leading-relaxed">
-        适用范围：高考英语记叙文 + 应用文阅读，不含偏难学术词汇。按“看懂题目 → 理清时间 → 抓准主题 → 兜住基础”四层编排，支持点击发音、双向遮挡自测、熟词生义提示、随机抽查及默写打印。
+        适用范围：高考英语记叙文 + 应用文阅读，不含偏难学术词汇。按“看懂题目 → 理清时间 → 抓准主题 → 兜住基础”四层编排，内置真人英/美音朗读、双向点击自测、熟词生义提示、随机抽查及默写打印。
       </p>
 
       <div class="flex flex-wrap gap-2 mt-4">
         <span class="hero-chip text-xs px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/90">四个部分</span>
         <span id="total-count-chip" class="hero-chip text-xs px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/90">852 个词条</span>
+        <span class="hero-chip text-xs px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/90">真人英/美音</span>
         <span class="hero-chip text-xs px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/90">双向点击自测</span>
-        <span class="hero-chip text-xs px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/90">英/美音朗读</span>
         <span class="hero-chip text-xs px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/90">默写与生词打印</span>
       </div>
     </div>
   </header>
 
   <!-- Sticky Navigation & Control Bar -->
-  <nav class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#e5e1d8] shadow-sm">
+  <nav class="no-print sticky-nav sticky top-0 z-40 backdrop-blur border-b shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 space-y-2.5">
-      <!-- Row 1: Part Anchors + Primary Actions -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-1.5" id="part-nav">
-          <a href="#part1" data-part="part1" class="nav-pill active text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-transparent text-[#3a453f] hover:bg-[#f4f1ea] transition">一 · 题干指令词</a>
-          <a href="#part2" data-part="part2" class="nav-pill text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-transparent text-[#3a453f] hover:bg-[#f4f1ea] transition">二 · 时间词组</a>
-          <a href="#part3" data-part="part3" class="nav-pill text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-transparent text-[#3a453f] hover:bg-[#f4f1ea] transition">三 · 主题语境词</a>
-          <a href="#part4" data-part="part4" class="nav-pill text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-transparent text-[#3a453f] hover:bg-[#f4f1ea] transition">四 · 通用基础词</a>
+          <a href="#part1" data-part="part1" class="nav-pill active text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-transparent hover:bg-[#f4f1ea]/70 transition">一 · 题干指令词</a>
+          <a href="#part2" data-part="part2" class="nav-pill text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-transparent hover:bg-[#f4f1ea]/70 transition">二 · 时间词组</a>
+          <a href="#part3" data-part="part3" class="nav-pill text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-transparent hover:bg-[#f4f1ea]/70 transition">三 · 主题语境词</a>
+          <a href="#part4" data-part="part4" class="nav-pill text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-transparent hover:bg-[#f4f1ea]/70 transition">四 · 通用基础词</a>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5">
           <button id="quiz-open-btn" type="button" class="text-xs sm:text-sm px-3 py-1.5 rounded-lg bg-[#c9963b] hover:bg-[#b5842f] text-white font-medium transition cursor-pointer">
             随机抽查 20 词
           </button>
-          <button id="copy-all-btn" type="button" class="text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-[#d6d0c4] bg-white hover:bg-[#f7f4ed] text-[#1e2421] transition cursor-pointer">
+          <button id="copy-all-btn" type="button" class="text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-[#d6d0c4] bg-white/90 hover:bg-[#f7f4ed] text-[#1e2421] transition cursor-pointer">
             复制全文
           </button>
-          <button id="export-csv-btn" type="button" class="text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-[#d6d0c4] bg-white hover:bg-[#f7f4ed] text-[#1e2421] transition cursor-pointer">
+          <button id="export-csv-btn" type="button" class="text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-[#d6d0c4] bg-white/90 hover:bg-[#f7f4ed] text-[#1e2421] transition cursor-pointer">
             导出 CSV
           </button>
           <button id="print-menu-btn" type="button" class="text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-[#1b4332] text-[#1b4332] bg-[#e9f2ec] hover:bg-[#dbeade] font-medium transition cursor-pointer">
@@ -254,12 +300,11 @@
         </div>
       </div>
 
-      <!-- Row 2: Search + Test Mode + Filters + Accent -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#f0ece3]">
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#ece7dc]/60">
         <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
           <div class="relative flex-1 max-w-xs">
-            <input id="search-input" type="text" placeholder="搜索英文、中文释义或考点..."
-              class="w-full text-xs sm:text-sm pl-8 pr-7 py-1.5 rounded-lg border border-[#d9d4c9] bg-[#faf8f4] focus:bg-white focus:outline-none focus:border-[#1b4332]" />
+            <input id="search-input" type="text" placeholder="搜索英文、中文或考点 (按 / 聚焦)..."
+              class="w-full text-xs sm:text-sm pl-8 pr-7 py-1.5 rounded-lg border border-[#d9d4c9] bg-[#faf8f4] text-[#1e2421] focus:bg-white focus:outline-none focus:border-[#1b4332]" />
             <svg class="w-4 h-4 text-[#7c857f] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
             </svg>
@@ -284,11 +329,14 @@
           <button id="rehide-btn" type="button" class="hidden text-xs px-2 py-1 rounded-md border border-[#ebd7b0] bg-[#fdf6e9] text-[#8a6016] hover:bg-[#faecd1] cursor-pointer">
             全部重遮
           </button>
-          <button id="accent-toggle-btn" type="button" class="text-xs px-2 py-1 rounded-md border border-[#d9d4c9] bg-white text-[#49544e] hover:bg-[#f4f1ea] cursor-pointer" title="切换发音口音">
+          <button id="accent-toggle-btn" type="button" class="text-xs px-2 py-1 rounded-md border border-[#d9d4c9] bg-white text-[#49544e] hover:bg-[#f4f1ea] cursor-pointer" title="切换真人发音口音">
             美音 US
           </button>
+          <button id="theme-toggle-btn" type="button" class="text-xs px-2 py-1 rounded-md border border-[#d9d4c9] bg-white text-[#49544e] hover:bg-[#f4f1ea] cursor-pointer" title="切换护眼浅色/夜间深色">
+            夜间模式
+          </button>
           <button id="collapse-mastered-btn" type="button" class="text-xs px-2 py-1 rounded-md border border-[#d9d4c9] bg-white text-[#49544e] hover:bg-[#f4f1ea] cursor-pointer" title="折叠已全部掌握的小节">
-            折叠已掌握小节
+            折叠已掌握
           </button>
         </div>
       </div>
@@ -297,7 +345,7 @@
 
   <!-- Main Content -->
   <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1">
-    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-[#e5e1d8]">
+    <div id="empty-state" class="hidden text-center py-16 bg-white/90 rounded-2xl border border-[#e5e1d8]">
       <p class="text-base font-medium text-[#1e2421]">当前筛选条件下没有匹配的词条</p>
       <p class="text-xs text-[#5c6660] mt-1">可以清空搜索关键词或切换回“全部”查看完整词表</p>
       <button id="empty-reset-btn" type="button" class="mt-4 text-xs px-4 py-2 rounded-lg bg-[#1b4332] text-white cursor-pointer">恢复全部词条</button>
@@ -306,20 +354,32 @@
     <div id="vocab-root" class="space-y-12"></div>
 
     <!-- Usage Suggestions Footer -->
-    <section class="mt-14 pt-8 border-t border-[#dcd6c8]">
+    <section class="mt-14 pt-8 border-t border-[#dcd6c8]/70">
       <h2 class="font-serif-title text-lg font-bold text-[#1b4332] mb-3">使用建议</h2>
-      <ol class="list-decimal pl-5 space-y-1.5 text-sm text-[#49544e] leading-relaxed">
-        <li>第一遍通读，只求“见到认识”，不背拼写；遇到不熟的点击卡片右上角 <strong>★</strong> 加入生词本，或点小喇叭听发音。</li>
+      <ol class="list-decimal pl-5 space-y-1.5 text-sm opacity-80 leading-relaxed">
+        <li>第一遍通读，只求“见到认识”，不背拼写；遇到不熟的点击卡片右上角 <strong>★</strong> 加入生词本，或点小喇叭听真人英/美音朗读。</li>
         <li>第二遍点开“<strong>遮挡中文</strong>”或“<strong>遮挡英文</strong>”，点击任意卡片即可单独揭晓答案，手机端也能轻松刷词。</li>
         <li>第三遍重点扫第三部分主题词与 1.5 选项限定词——这两块直接决定主旨题和干扰项判断；高频词可点开“<strong>考点</strong>”看熟词生义与例句。</li>
         <li>打印时支持三栏自动分页，也可选择“<strong>仅打印生词</strong>”或“<strong>挖空默写卷</strong>”，对折即可夹进错题本。</li>
       </ol>
     </section>
+
+    <footer class="mt-10 pt-5 border-t border-[#dcd6c8]/60 text-center text-xs opacity-65">
+      整理与制作：徐博 · 高考英语阅读核心词汇总表
+    </footer>
   </main>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top-btn" type="button" title="回到顶部"
+    class="no-print hidden fixed bottom-6 right-5 z-40 w-10 h-10 rounded-full bg-[#1b4332] hover:bg-[#122e22] text-white shadow-lg flex items-center justify-center transition cursor-pointer">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
 
   <!-- Quiz Modal -->
   <div id="quiz-modal" class="no-print hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-[#e5e1d8] shadow-2xl max-w-lg w-full overflow-hidden">
+    <div class="bg-white rounded-2xl border border-[#e5e1d8] shadow-2xl max-w-lg w-full overflow-hidden text-[#1e2421]">
       <div class="bg-[#1b4332] text-white px-5 py-3.5 flex items-center justify-between">
         <div>
           <h3 class="font-serif-title text-base font-bold">随机抽查 20 词</h3>
@@ -328,7 +388,6 @@
         <button id="quiz-close-btn" type="button" class="text-white/80 hover:text-white text-lg leading-none px-2 py-1 cursor-pointer">✕</button>
       </div>
 
-      <!-- Quiz Setup -->
       <div id="quiz-setup" class="p-5 space-y-4">
         <p class="text-sm text-[#49544e]">选择抽查范围：</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -343,7 +402,6 @@
         </div>
       </div>
 
-      <!-- Quiz Active Card -->
       <div id="quiz-active" class="hidden p-5 space-y-4">
         <div class="flex items-center justify-between text-xs text-[#5c6660]">
           <span id="quiz-counter">第 1 / 20 题</span>
@@ -357,7 +415,10 @@
           <div class="flex items-center gap-2 justify-center">
             <span id="quiz-en" class="text-2xl font-bold text-[#1e2421]"></span>
             <button id="quiz-speak-btn" type="button" class="p-1.5 rounded-full hover:bg-[#e9f2ec] text-[#1b4332] cursor-pointer" title="朗读">
-              🔊
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+              </svg>
             </button>
           </div>
           <div id="quiz-zh-box" class="hidden mt-4 pt-3 border-t border-[#e5e1d8] w-full">
@@ -379,7 +440,6 @@
         </div>
       </div>
 
-      <!-- Quiz Result -->
       <div id="quiz-result" class="hidden p-6 text-center space-y-4">
         <div class="text-3xl font-bold text-[#1b4332]" id="quiz-score-text">18 / 20</div>
         <p class="text-sm text-[#5c6660]" id="quiz-summary-text"></p>
@@ -393,7 +453,7 @@
 
   <!-- Print Options Modal -->
   <div id="print-modal" class="no-print hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-[#e5e1d8] shadow-2xl max-w-md w-full overflow-hidden">
+    <div class="bg-white rounded-2xl border border-[#e5e1d8] shadow-2xl max-w-md w-full overflow-hidden text-[#1e2421]">
       <div class="bg-[#1b4332] text-white px-5 py-3.5 flex items-center justify-between">
         <h3 class="font-serif-title text-base font-bold">选择打印模式</h3>
         <button id="print-close-btn" type="button" class="text-white/80 hover:text-white text-lg leading-none px-2 py-1 cursor-pointer">✕</button>
@@ -419,7 +479,6 @@
   <div id="toast" class="no-print hide fixed bottom-6 left-1/2 z-50 bg-[#1e2421]/92 text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-lg"></div>
 
   <script>
-    // 高频熟词生义 / 考点提示库
     const STUDY_TIPS = {
       "suggest": "考点：在推断题干中常考“暗示、表明”（不接虚拟语气），而非“建议”。例：The study suggests that...（研究表明……）",
       "present": "熟词生义：作动词意为“呈现、颁发、提出”；作形容词意为“出席的、当前的”；作名词意为“礼物”。",
@@ -461,7 +520,6 @@
       "case": "熟词生义：事例、情况、案件、箱子；in case 万一；in that case 既然那样。"
     };
 
-    // 完整 4 大部分、852 词条数据
     const VOCAB_DATA = [
       {
         id: "part1",
@@ -1146,7 +1204,6 @@
         ]
       }
     ];
-    // Flatten items with unique IDs and metadata
     const ALL_ITEMS = [];
     const ITEM_MAP = new Map();
 
@@ -1177,17 +1234,17 @@
       });
     });
 
-    // App State
-    const STORAGE_KEY = "gaokao_vocab_state_v2";
+    const STORAGE_KEY = "gaokao_vocab_state_v3";
     const state = {
       mastered: new Set(),
       starred: new Set(),
       revealed: new Set(),
       collapsedSections: new Set(),
-      testMode: "normal", // normal | hide-zh | hide-en
-      filterMode: "all",  // all | unmastered | starred | tips
+      testMode: "normal",
+      filterMode: "all",
       searchQuery: "",
-      accent: "en-US"
+      accent: "en-US",
+      dark: false
     };
 
     function loadState() {
@@ -1198,9 +1255,8 @@
         if (Array.isArray(parsed.mastered)) parsed.mastered.forEach(id => ITEM_MAP.has(id) && state.mastered.add(id));
         if (Array.isArray(parsed.starred)) parsed.starred.forEach(id => ITEM_MAP.has(id) && state.starred.add(id));
         if (parsed.accent === "en-GB" || parsed.accent === "en-US") state.accent = parsed.accent;
-      } catch (e) {
-        // Ignore storage errors
-      }
+        if (typeof parsed.dark === "boolean") state.dark = parsed.dark;
+      } catch (e) {}
     }
 
     function saveState() {
@@ -1208,14 +1264,12 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           mastered: Array.from(state.mastered),
           starred: Array.from(state.starred),
-          accent: state.accent
+          accent: state.accent,
+          dark: state.dark
         }));
-      } catch (e) {
-        // Ignore storage errors
-      }
+      } catch (e) {}
     }
 
-    // Toast Helper
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -1229,38 +1283,103 @@
       }, 2400);
     }
 
-    // Speech Synthesis Helper
-    function speakWord(enText) {
+    // 双引擎自然语音朗读：优先有道真人发音（兼容国产手机浏览器），失败自动降级优选系统语音
+    let activeAudio = null;
+    let speakingCardId = null;
+
+    function clearSpeakingHighlight() {
+      if (speakingCardId) {
+        const prev = document.querySelector(`.vocab-card[data-id="${speakingCardId}"]`);
+        if (prev) prev.classList.remove("is-speaking");
+        speakingCardId = null;
+      }
+    }
+
+    function cleanWordForSpeech(enText) {
+      return enText
+        .replace(/\(pl\.\s*([^)]+)\)/gi, "")
+        .replace(/\(that\)/gi, "")
+        .replace(/\(am\s*\/\s*is\s*\/\s*are\s*\/\s*was\s*\/\s*were\)/gi, "")
+        .replace(/…/g, " ")
+        .split("/")[0]
+        .trim();
+    }
+
+    function pickBestVoice(lang) {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      const prefix = lang === "en-GB" ? "en-GB" : "en-US";
+      const naturalKeywords = ["Natural", "Neural", "Google", "Samantha", "Daniel", "Karen", "Serena", "Aria", "Jenny", "Guy"];
+      const matched = voices.filter(v => v.lang && v.lang.replace("_", "-").toLowerCase().startsWith(prefix.toLowerCase()));
+      for (const kw of naturalKeywords) {
+        const found = matched.find(v => v.name && v.name.includes(kw));
+        if (found) return found;
+      }
+      return matched[0] || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null;
+    }
+
+    function fallbackSystemSpeech(cleanText) {
       if (!("speechSynthesis" in window)) {
+        clearSpeakingHighlight();
         showToast("当前浏览器暂不支持语音朗读");
         return;
       }
       try {
         window.speechSynthesis.cancel();
-        // Clean slashes & parentheticals for natural reading
-        const clean = enText
-          .replace(/\(pl\.\s*([^)]+)\)/gi, "")
-          .replace(/\(that\)/gi, "")
-          .replace(/\(am\s*\/\s*is\s*\/\s*are\s*\/\s*was\s*\/\s*were\)/gi, "")
-          .replace(/…/g, " ")
-          .split("/")[0]
-          .trim();
-        const utter = new SpeechSynthesisUtterance(clean);
+        const utter = new SpeechSynthesisUtterance(cleanText);
         utter.lang = state.accent;
-        utter.rate = 0.92;
+        const bestVoice = pickBestVoice(state.accent);
+        if (bestVoice) utter.voice = bestVoice;
+        utter.rate = 0.9;
+        utter.pitch = 1.0;
+        utter.onend = clearSpeakingHighlight;
+        utter.onerror = clearSpeakingHighlight;
         window.speechSynthesis.speak(utter);
       } catch (e) {
+        clearSpeakingHighlight();
         showToast("语音朗读启动失败");
       }
     }
 
-    // Parse POS prefix from Chinese definition for cleaner badge display
-    function formatZhHtml(zh) {
-      const match = zh.match(/^((?:[a-z]+\.\s*(?:\/\s*[a-z]+\.\s*)*)|短语\s+)(.+)$/i);
-      if (match) {
-        return `<span class="pos-badge inline-block text-[11px] font-medium px-1.5 py-0.5 rounded bg-[#f0ece3] text-[#6d6558] mr-1">${escapeHtml(match[1].trim())}</span><span>${escapeHtml(match[2])}</span>`;
+    function speakWord(enText, cardId = null) {
+      const clean = cleanWordForSpeech(enText);
+      if (!clean) return;
+
+      clearSpeakingHighlight();
+      if (cardId) {
+        speakingCardId = cardId;
+        const card = document.querySelector(`.vocab-card[data-id="${cardId}"]`);
+        if (card) card.classList.add("is-speaking");
       }
-      return escapeHtml(zh);
+
+      if (activeAudio) {
+        try {
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+        } catch (e) {}
+        activeAudio = null;
+      }
+
+      const typeParam = state.accent === "en-GB" ? 1 : 2;
+      const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=${typeParam}`;
+      const audio = new Audio(url);
+      activeAudio = audio;
+
+      let settled = false;
+      audio.onended = () => {
+        if (!settled) { settled = true; clearSpeakingHighlight(); }
+      };
+      audio.onerror = () => {
+        if (!settled) { settled = true; fallbackSystemSpeech(clean); }
+      };
+
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          if (!settled) { settled = true; fallbackSystemSpeech(clean); }
+        });
+      }
     }
 
     function escapeHtml(str) {
@@ -1271,7 +1390,14 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Initial Render of Vocabulary DOM
+    function formatZhHtml(zh) {
+      const match = zh.match(/^((?:[a-z]+\.\s*(?:\/\s*[a-z]+\.\s*)*)|短语\s+)(.+)$/i);
+      if (match) {
+        return `<span class="pos-badge inline-block text-[11px] font-medium px-1.5 py-0.5 rounded bg-[#f0ece3] text-[#6d6558] mr-1">${escapeHtml(match[1].trim())}</span><span>${escapeHtml(match[2])}</span>`;
+      }
+      return escapeHtml(zh);
+    }
+
     function buildDOM() {
       const root = document.getElementById("vocab-root");
       document.getElementById("total-count-chip").textContent = `${ALL_ITEMS.length} 个词条`;
@@ -1290,27 +1416,32 @@
               const hasTip = Boolean(item.tip);
 
               return `
-                <article class="vocab-card p-3 flex flex-col justify-between cursor-pointer select-none" data-id="${id}">
+                <article class="vocab-card p-3.5 flex flex-col justify-between cursor-pointer select-none" data-id="${id}">
                   <div>
                     <div class="flex items-start justify-between gap-1.5">
-                      <div class="en-blur-target font-semibold text-[14.5px] leading-snug text-[#1e2421] break-words transition-all duration-150">
+                      <div class="card-en en-blur-target font-semibold text-[15px] leading-snug break-words transition-all duration-150">
                         ${escapeHtml(en)}
                       </div>
                       <div class="card-actions flex items-center gap-0.5 shrink-0 -mt-0.5 -mr-1">
-                        <button type="button" data-action="speak" data-id="${id}" title="朗读发音"
-                          class="p-1 rounded hover:bg-[#e9f2ec] text-[#5c6660] hover:text-[#1b4332] text-xs cursor-pointer">🔊</button>
+                        <button type="button" data-action="speak" data-id="${id}" title="真人发音"
+                          class="p-1.5 rounded-md hover:bg-[#e9f2ec] text-[#5c6660] hover:text-[#1b4332] cursor-pointer">
+                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07" />
+                          </svg>
+                        </button>
                         <button type="button" data-action="star" data-id="${id}" title="加入/移出生词本"
-                          class="star-btn p-1 rounded hover:bg-[#fdf6e9] text-[#b8b2a6] hover:text-[#c9963b] text-xs cursor-pointer">☆</button>
+                          class="star-btn p-1 rounded-md hover:bg-[#fdf6e9] text-[#b8b2a6] hover:text-[#c9963b] text-xs cursor-pointer">☆</button>
                         <button type="button" data-action="master" data-id="${id}" title="标记已掌握"
-                          class="master-btn p-1 rounded hover:bg-[#e9f2ec] text-[#b8b2a6] hover:text-[#1b4332] text-xs cursor-pointer">✓</button>
+                          class="master-btn p-1 rounded-md hover:bg-[#e9f2ec] text-[#b8b2a6] hover:text-[#1b4332] text-xs cursor-pointer">✓</button>
                       </div>
                     </div>
-                    <div class="zh-blur-target text-[13px] text-[#5c6660] mt-1.5 leading-snug transition-all duration-150">
+                    <div class="card-zh zh-blur-target text-[13px] mt-1.5 leading-snug transition-all duration-150">
                       ${formatZhHtml(zh)}
                     </div>
                   </div>
                   ${hasTip ? `
-                    <div class="mt-2 pt-1.5 border-t border-dashed border-[#ece7dc]">
+                    <div class="mt-2.5 pt-1.5 border-t border-dashed border-[#ece7dc]/80">
                       <button type="button" data-action="toggle-tip" data-id="${id}"
                         class="tip-toggle-btn text-[11px] font-medium px-2 py-0.5 rounded bg-[#fdf6e9] text-[#9a6b19] border border-[#ebd7b0] hover:bg-[#faecd1] cursor-pointer">
                         考点 / 熟词生义 ▾
@@ -1327,7 +1458,7 @@
             return `
               <div class="mb-5 last:mb-0">
                 ${grp.name ? `
-                  <h4 class="text-xs sm:text-sm font-semibold text-[#8a6016] flex items-center gap-1.5 mb-2.5">
+                  <h4 class="text-xs sm:text-sm font-semibold text-[#b88428] flex items-center gap-1.5 mb-2.5">
                     <span class="text-[#c9963b]">◆</span>
                     <span>${escapeHtml(grp.name)}</span>
                   </h4>
@@ -1341,11 +1472,11 @@
 
           partTotal += secCount;
           const themeSentencesHtml = sec.themeSentences ? `
-            <div class="mt-5 p-3.5 rounded-xl bg-[#e9f2ec]/70 border border-[#cde0d4]">
+            <div class="mt-5 p-3.5 rounded-xl bg-[#e9f2ec]/75 border border-[#cde0d4]">
               <div class="text-xs font-semibold text-[#1b4332] mb-2">主旨短句 · 可直接套用</div>
               <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
                 ${sec.themeSentences.map(([en, zh]) => `
-                  <div class="bg-white/85 rounded-lg px-3 py-2 border border-[#dce8e0]">
+                  <div class="bg-white/90 rounded-lg px-3 py-2 border border-[#dce8e0]">
                     <div class="text-xs font-semibold text-[#1b4332]">${escapeHtml(en)}</div>
                     <div class="text-xs text-[#5c6660] mt-0.5">${escapeHtml(zh)}</div>
                   </div>
@@ -1356,21 +1487,22 @@
 
           return `
             <div class="section-block mb-8 last:mb-0" data-sec-id="${sec.id}">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3.5 border-b border-[#e5e1d8]">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3.5 border-b border-[#e5e1d8]/80">
                 <div class="flex items-center gap-2.5">
                   <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-[#e9f2ec] text-[#1b4332]">${escapeHtml(sec.id)}</span>
-                  <h3 class="font-serif-title text-base sm:text-lg font-bold text-[#1e2421]">${escapeHtml(sec.title)}</h3>
-                  <span class="text-xs text-[#5c6660] hidden sm:inline">— ${escapeHtml(sec.sub)}</span>
+                  <h3 class="font-serif-title text-base sm:text-lg font-bold">${escapeHtml(sec.title)}</h3>
+                  <span class="text-xs opacity-70 hidden sm:inline">— ${escapeHtml(sec.sub)}</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <span class="sec-count-badge text-xs text-[#5c6660] font-medium">${secCount} 词</span>
+                  <span class="sec-mastery-badge text-[11px] px-2 py-0.5 rounded-full bg-[#f3efe6] text-[#5c6660] font-medium"></span>
+                  <span class="sec-count-badge text-xs opacity-75 font-medium">${secCount} 词</span>
                   <button type="button" data-action="toggle-sec" data-sec-id="${sec.id}"
-                    class="no-print sec-collapse-btn text-xs px-2 py-0.5 rounded border border-[#dcd6c8] bg-white hover:bg-[#f4f1ea] text-[#5c6660] cursor-pointer">
+                    class="no-print sec-collapse-btn text-xs px-2 py-0.5 rounded border border-[#dcd6c8] bg-white text-[#5c6660] hover:bg-[#f4f1ea] cursor-pointer">
                     收起
                   </button>
                 </div>
               </div>
-              <p class="text-xs text-[#5c6660] mb-3 sm:hidden">${escapeHtml(sec.sub)}</p>
+              <p class="text-xs opacity-75 mb-3 sm:hidden">${escapeHtml(sec.sub)}</p>
               <div class="section-body">
                 ${groupsHtml}
                 ${themeSentencesHtml}
@@ -1384,10 +1516,10 @@
             <div class="mb-5">
               <div class="flex items-baseline gap-2.5 flex-wrap">
                 <span class="text-xs font-bold tracking-widest text-[#c9963b]">${part.num}</span>
-                <h2 class="font-serif-title text-xl sm:text-2xl font-bold text-[#1b4332]">${escapeHtml(part.title)}</h2>
-                <span class="text-xs text-[#5c6660]">(${partTotal} 词)</span>
+                <h2 class="font-serif-title text-xl sm:text-2xl font-bold text-[#2a624a]">${escapeHtml(part.title)}</h2>
+                <span class="text-xs opacity-70">(${partTotal} 词)</span>
               </div>
-              <p class="text-xs sm:text-sm text-[#5c6660] mt-1">${escapeHtml(part.desc)}</p>
+              <p class="text-xs sm:text-sm opacity-75 mt-1">${escapeHtml(part.desc)}</p>
             </div>
             ${sectionsHtml}
           </section>
@@ -1397,24 +1529,19 @@
       root.innerHTML = htmlParts;
     }
 
-    // Sync UI with State
     function syncUI() {
       const q = state.searchQuery.trim().toLowerCase();
       let visibleCount = 0;
 
-      // Body test mode class
+      document.body.classList.toggle("theme-dark", state.dark);
+      document.getElementById("theme-toggle-btn").textContent = state.dark ? "浅色纸张" : "夜间模式";
+
       document.body.classList.remove("mode-hide-zh", "mode-hide-en");
       if (state.testMode === "hide-zh") document.body.classList.add("mode-hide-zh");
       if (state.testMode === "hide-en") document.body.classList.add("mode-hide-en");
 
-      const rehideBtn = document.getElementById("rehide-btn");
-      if (state.testMode === "normal") {
-        rehideBtn.classList.add("hidden");
-      } else {
-        rehideBtn.classList.remove("hidden");
-      }
+      document.getElementById("rehide-btn").classList.toggle("hidden", state.testMode === "normal");
 
-      // Cards
       document.querySelectorAll(".vocab-card").forEach(card => {
         const id = card.dataset.id;
         const item = ITEM_MAP.get(id);
@@ -1451,19 +1578,20 @@
         if (show) visibleCount++;
       });
 
-      // Hide empty sections & parts
       document.querySelectorAll(".section-block").forEach(secEl => {
         const secId = secEl.dataset.secId;
         const allCards = secEl.querySelectorAll(".vocab-card");
         const visibleCards = secEl.querySelectorAll(".vocab-card:not(.is-hidden-by-filter)");
+        const masteredCards = secEl.querySelectorAll(".vocab-card.is-mastered");
         secEl.classList.toggle("hidden", visibleCards.length === 0);
 
         const countBadge = secEl.querySelector(".sec-count-badge");
-        if (visibleCards.length === allCards.length) {
-          countBadge.textContent = `${allCards.length} 词`;
-        } else {
-          countBadge.textContent = `${visibleCards.length} / ${allCards.length} 词`;
-        }
+        countBadge.textContent = visibleCards.length === allCards.length
+          ? `${allCards.length} 词`
+          : `${visibleCards.length} / ${allCards.length} 词`;
+
+        const masteryBadge = secEl.querySelector(".sec-mastery-badge");
+        masteryBadge.textContent = `已掌握 ${masteredCards.length}/${allCards.length}`;
 
         const isCollapsed = state.collapsedSections.has(secId);
         const bodyEl = secEl.querySelector(".section-body");
@@ -1478,10 +1606,8 @@
         partEl.classList.toggle("hidden", visibleSecs.length === 0);
       });
 
-      // Empty state
       document.getElementById("empty-state").classList.toggle("hidden", visibleCount > 0);
 
-      // Progress & counts
       const total = ALL_ITEMS.length;
       const masteredCount = state.mastered.size;
       const pct = total ? Math.round((masteredCount / total) * 100) : 0;
@@ -1490,18 +1616,13 @@
       document.getElementById("starred-count").textContent = state.starred.size;
 
       const matchLabel = document.getElementById("match-count-label");
-      if (state.filterMode !== "all" || q) {
-        matchLabel.textContent = `当前显示 ${visibleCount} 词`;
-      } else {
-        matchLabel.textContent = "";
-      }
+      matchLabel.textContent = (state.filterMode !== "all" || q) ? `当前显示 ${visibleCount} 词` : "";
 
       document.getElementById("accent-toggle-btn").textContent = state.accent === "en-US" ? "美音 US" : "英音 UK";
     }
 
-    // Copy Full Text
     function copyFullText() {
-      const lines = ["高考英语阅读核心词汇总表（共 " + ALL_ITEMS.length + " 词）\n"];
+      const lines = ["高考英语阅读核心词汇总表 · 整理与制作：徐博（共 " + ALL_ITEMS.length + " 词）\n"];
       VOCAB_DATA.forEach(part => {
         lines.push(`\n=== ${part.num} ${part.title} ===\n${part.desc}`);
         part.sections.forEach(sec => {
@@ -1544,7 +1665,6 @@
       document.body.removeChild(ta);
     }
 
-    // Export CSV (Excel & Anki compatible)
     function exportCSV() {
       const rows = [["章节", "小节", "二级分类", "英文", "中文释义", "是否已掌握", "是否生词", "考点提示"]];
       ALL_ITEMS.forEach(item => {
@@ -1567,7 +1687,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "高考英语阅读核心词汇总表.csv";
+      a.download = "高考英语阅读核心词汇总表_徐博.csv";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1575,12 +1695,7 @@
       showToast("已导出 CSV 词表（可直接用 Excel 或导入 Anki）");
     }
 
-    // Quiz Logic
-    const quiz = {
-      items: [],
-      index: 0,
-      known: 0
-    };
+    const quiz = { items: [], index: 0, known: 0 };
 
     function openQuizModal() {
       document.getElementById("quiz-modal").classList.remove("hidden");
@@ -1599,7 +1714,6 @@
         pool = [...ALL_ITEMS];
       }
 
-      // Fisher-Yates shuffle
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
@@ -1663,9 +1777,11 @@
       }
     }
 
-    // Event Wiring
     function initEvents() {
-      // Card event delegation
+      if ("speechSynthesis" in window && typeof window.speechSynthesis.getVoices === "function") {
+        window.speechSynthesis.getVoices();
+      }
+
       document.getElementById("vocab-root").addEventListener("click", e => {
         const actionBtn = e.target.closest("[data-action]");
         if (actionBtn) {
@@ -1674,21 +1790,15 @@
           const id = actionBtn.dataset.id;
 
           if (action === "speak") {
-            speakWord(ITEM_MAP.get(id).en);
+            speakWord(ITEM_MAP.get(id).en, id);
           } else if (action === "star") {
-            if (state.starred.has(id)) {
-              state.starred.delete(id);
-            } else {
-              state.starred.add(id);
-            }
+            if (state.starred.has(id)) state.starred.delete(id);
+            else state.starred.add(id);
             saveState();
             syncUI();
           } else if (action === "master") {
-            if (state.mastered.has(id)) {
-              state.mastered.delete(id);
-            } else {
-              state.mastered.add(id);
-            }
+            if (state.mastered.has(id)) state.mastered.delete(id);
+            else state.mastered.add(id);
             saveState();
             syncUI();
           } else if (action === "toggle-tip") {
@@ -1698,30 +1808,22 @@
             actionBtn.textContent = isHidden ? "考点 / 熟词生义 ▾" : "收起考点 ▴";
           } else if (action === "toggle-sec") {
             const secId = actionBtn.dataset.secId;
-            if (state.collapsedSections.has(secId)) {
-              state.collapsedSections.delete(secId);
-            } else {
-              state.collapsedSections.add(secId);
-            }
+            if (state.collapsedSections.has(secId)) state.collapsedSections.delete(secId);
+            else state.collapsedSections.add(secId);
             syncUI();
           }
           return;
         }
 
-        // Click card body in self-test mode to toggle reveal
         const card = e.target.closest(".vocab-card");
         if (card && state.testMode !== "normal") {
           const id = card.dataset.id;
-          if (state.revealed.has(id)) {
-            state.revealed.delete(id);
-          } else {
-            state.revealed.add(id);
-          }
+          if (state.revealed.has(id)) state.revealed.delete(id);
+          else state.revealed.add(id);
           card.classList.toggle("is-revealed", state.revealed.has(id));
         }
       });
 
-      // Search
       const searchInput = document.getElementById("search-input");
       const clearBtn = document.getElementById("search-clear-btn");
       searchInput.addEventListener("input", () => {
@@ -1736,7 +1838,6 @@
         syncUI();
       });
 
-      // Filter buttons
       document.getElementById("filter-group").addEventListener("click", e => {
         const btn = e.target.closest(".filter-btn");
         if (!btn) return;
@@ -1753,7 +1854,6 @@
         syncUI();
       });
 
-      // Empty state reset
       document.getElementById("empty-reset-btn").addEventListener("click", () => {
         searchInput.value = "";
         state.searchQuery = "";
@@ -1762,7 +1862,6 @@
         document.querySelector('.filter-btn[data-filter="all"]').click();
       });
 
-      // Test mode buttons
       document.getElementById("test-mode-group").addEventListener("click", e => {
         const btn = e.target.closest(".mode-btn");
         if (!btn) return;
@@ -1781,30 +1880,31 @@
         }
       });
 
-      // Rehide all
       document.getElementById("rehide-btn").addEventListener("click", () => {
         state.revealed.clear();
         syncUI();
         showToast("已重新遮挡全部词卡");
       });
 
-      // Accent toggle
       document.getElementById("accent-toggle-btn").addEventListener("click", () => {
         state.accent = state.accent === "en-US" ? "en-GB" : "en-US";
         saveState();
         syncUI();
-        showToast(state.accent === "en-US" ? "已切换为美式发音 (US)" : "已切换为英式发音 (UK)");
+        showToast(state.accent === "en-US" ? "已切换为美式真人发音 (US)" : "已切换为英式真人发音 (UK)");
       });
 
-      // Collapse fully mastered sections
+      document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+        state.dark = !state.dark;
+        saveState();
+        syncUI();
+      });
+
       document.getElementById("collapse-mastered-btn").addEventListener("click", () => {
         let count = 0;
         VOCAB_DATA.forEach(p => p.sections.forEach(sec => {
-          let total = 0, mastered = 0;
-          let idx = 0;
+          let total = 0, mastered = 0, idx = 0;
           sec.groups.forEach(g => g.items.forEach(() => {
-            idx++;
-            total++;
+            idx++; total++;
             if (state.mastered.has(`${sec.id}_${idx}`)) mastered++;
           }));
           if (total > 0 && mastered === total) {
@@ -1816,7 +1916,6 @@
         showToast(count > 0 ? `已折叠 ${count} 个全部掌握的小节` : "暂无全部掌握的小节");
       });
 
-      // Reset progress (double-click safety via toast/confirm state)
       let resetConfirmArmed = false;
       document.getElementById("reset-progress-btn").addEventListener("click", () => {
         if (!resetConfirmArmed) {
@@ -1833,11 +1932,9 @@
         showToast("学习进度已重置");
       });
 
-      // Copy & CSV
       document.getElementById("copy-all-btn").addEventListener("click", copyFullText);
       document.getElementById("export-csv-btn").addEventListener("click", exportCSV);
 
-      // Print Modal
       document.getElementById("print-menu-btn").addEventListener("click", () => {
         document.getElementById("print-modal").classList.remove("hidden");
       });
@@ -1855,7 +1952,6 @@
         });
       });
 
-      // Quiz Modal
       document.getElementById("quiz-open-btn").addEventListener("click", openQuizModal);
       document.getElementById("quiz-close-btn").addEventListener("click", () => {
         document.getElementById("quiz-modal").classList.add("hidden");
@@ -1877,9 +1973,22 @@
       document.getElementById("quiz-know-btn").addEventListener("click", () => nextQuizStep(true));
       document.getElementById("quiz-dont-know-btn").addEventListener("click", () => nextQuizStep(false));
 
-      // Scroll Spy for Sticky Nav
+      const backTopBtn = document.getElementById("back-to-top-btn");
+      backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "/" && document.activeElement !== searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === "Escape") {
+          document.getElementById("quiz-modal").classList.add("hidden");
+          document.getElementById("print-modal").classList.add("hidden");
+        }
+      });
+
       const partEls = Array.from(document.querySelectorAll(".part-block"));
       window.addEventListener("scroll", () => {
+        backTopBtn.classList.toggle("hidden", window.scrollY < 450);
         const y = window.scrollY + 140;
         let current = "part1";
         for (const el of partEls) {
@@ -1893,7 +2002,6 @@
       }, { passive: true });
     }
 
-    // Init
     loadState();
     buildDOM();
     initEvents();
