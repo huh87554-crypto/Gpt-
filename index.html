@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高考英语阅读核心词汇总表 · 升级刷词版</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --bg-paper: #faf8f4;
+      --bg-card: #ffffff;
+      --green-deep: #1b4332;
+      --green-dark: #122e22;
+      --green-soft: #e9f2ec;
+      --green-border: #cde0d4;
+      --gold: #c9963b;
+      --gold-light: #fdf6e9;
+      --gold-border: #ebd7b0;
+      --ink: #1e2421;
+      --ink-muted: #5c6660;
+      --border: #e5e1d8;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg-paper);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-title {
+      font-family: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    }
+
+    /* Hero Gradient */
+    .hero-bg {
+      background: linear-gradient(135deg, #132f23 0%, #1b4332 55%, #23533f 100%);
+    }
+
+    /* Blur Self-Test States */
+    body.mode-hide-zh .vocab-card:not(.is-revealed) .zh-blur-target {
+      filter: blur(6px);
+      user-select: none;
+      opacity: 0.72;
+    }
+    body.mode-hide-zh .vocab-card:not(.is-revealed):hover .zh-blur-target {
+      filter: blur(4px);
+    }
+    body.mode-hide-en .vocab-card:not(.is-revealed) .en-blur-target {
+      filter: blur(6px);
+      user-select: none;
+      opacity: 0.72;
+    }
+    body.mode-hide-en .vocab-card:not(.is-revealed):hover .en-blur-target {
+      filter: blur(4px);
+    }
+
+    .vocab-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease, background-color 0.16s ease;
+    }
+    .vocab-card:hover {
+      border-color: #b7c9be;
+      box-shadow: 0 3px 10px rgba(27, 67, 50, 0.06);
+    }
+    .vocab-card.is-mastered {
+      background: #f5f9f6;
+      border-color: #c5dccd;
+    }
+    .vocab-card.is-starred {
+      border-color: #dfc084;
+      background: #fffdf8;
+    }
+    .vocab-card.is-hidden-by-filter {
+      display: none !important;
+    }
+
+    /* Sticky nav active pill */
+    .nav-pill.active {
+      background: var(--gold-light);
+      color: var(--green-deep);
+      border-color: var(--gold-border);
+      font-weight: 600;
+    }
+
+    /* Toast */
+    #toast {
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+    #toast.hide {
+      opacity: 0;
+      transform: translate(-50%, 12px);
+      pointer-events: none;
+    }
+
+    /* Print Styles */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 10mm 12mm 10mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        font-size: 9.5pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .hero-bg {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border-bottom: 2px solid #1b4332;
+        padding: 8px 0 10px 0 !important;
+      }
+      .hero-bg * {
+        color: #111111 !important;
+      }
+      .hero-chip {
+        border: 1px solid #999 !important;
+        background: transparent !important;
+      }
+      .part-block {
+        break-inside: avoid-page;
+      }
+      .section-block {
+        margin-bottom: 10px !important;
+      }
+      .section-body.is-collapsed {
+        display: block !important;
+      }
+      .vocab-grid {
+        display: block !important;
+        column-count: 3;
+        column-gap: 8px;
+      }
+      .vocab-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        display: inline-block;
+        width: 100%;
+        margin-bottom: 5px;
+        padding: 4px 6px !important;
+        border: 1px solid #d5d5d5 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+      }
+      .card-actions, .tip-panel, .tip-toggle-btn {
+        display: none !important;
+      }
+      .zh-blur-target, .en-blur-target {
+        filter: none !important;
+        opacity: 1 !important;
+      }
+      /* Print Mode: Unmastered / Starred Only */
+      body.print-unmastered .vocab-card.is-mastered:not(.is-starred) {
+        display: none !important;
+      }
+      /* Print Mode: Dictation (Hide Chinese + blank line) */
+      body.print-dictation .zh-blur-target {
+        color: transparent !important;
+        border-bottom: 1px dashed #888 !important;
+        min-height: 14px;
+        display: block;
+      }
+      body.print-dictation .pos-badge {
+        color: #555 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Hero Header -->
+  <header class="hero-bg text-white py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="text-xs tracking-[0.22em] uppercase text-[#e4be73] font-semibold mb-1.5">
+            READING VOCABULARY · GAOKAO
+          </p>
+          <h1 class="font-serif-title text-2xl sm:text-4xl font-bold tracking-tight text-white">
+            高考英语阅读核心词汇总表
+          </h1>
+          <p class="text-sm sm:text-base text-[#e4be73] mt-1.5 font-medium">
+            题干词 · 时间线 · 主题词 · 基础词（交互刷词升级版）
+          </p>
+        </div>
+        <!-- Progress Summary Card -->
+        <div class="no-print bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-3 min-w-[230px]">
+          <div class="flex items-center justify-between text-xs text-white/85 mb-1.5">
+            <span>学习进度</span>
+            <span id="progress-text" class="font-semibold text-[#f3d48c]">0 / 852 词</span>
+          </div>
+          <div class="w-full h-2 bg-black/25 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-[#e4be73] transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-white/75 mt-2">
+            <span>生词本：<strong id="starred-count" class="text-white">0</strong> 词</span>
+            <button id="reset-progress-btn" type="button" class="underline hover:text-white cursor-pointer">重置进度</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-white/80 mt-4 max-w-4xl leading-relaxed">
+        适用范围：高考英语记叙文 + 应用文阅读，不含偏难学术词汇。按“看懂题目 → 理清时间 → 抓准主题 → 兜住基础”四层编排，支持点击发音、双向遮挡自测、熟词生义提示、随机抽查及默写打印。
+      </p>
+
+      <div class="flex flex-wrap gap-2 mt-4">
+        <span class="hero-chip text-xs px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/90">四个部分</span>
+        <span id="total-count-chip" class="hero-chip text-xs px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/90">852 个词条</span>
+        <span class="hero-chip text-xs px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/90">双向点击自测</span>
+        <span class="hero-chip text-xs px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/90">英/美音朗读</span>
+        <span class="hero-chip text-xs px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/90">默写与生词打印</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation & Control Bar -->
+  <nav class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#e5e1d8] shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 space-y-2.5">
+      <!-- Row 1: Part Anchors + Primary Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" id="part-nav">
+          <a href="#part1" data-part="part1" class="nav-pill active text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-transparent text-[#3a453f] hover:bg-[#f4f1ea] transition">一 · 题干指令词</a>
+          <a href="#part2" data-part="part2" class="nav-pill text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-transparent text-[#3a453f] hover:bg-[#f4f1ea] transition">二 · 时间词组</a>
+          <a href="#part3" data-part="part3" class="nav-pill text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-transparent text-[#3a453f] hover:bg-[#f4f1ea] transition">三 · 主题语境词</a>
+          <a href="#part4" data-part="part4" class="nav-pill text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-transparent text-[#3a453f] hover:bg-[#f4f1ea] transition">四 · 通用基础词</a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="quiz-open-btn" type="button" class="text-xs sm:text-sm px-3 py-1.5 rounded-lg bg-[#c9963b] hover:bg-[#b5842f] text-white font-medium transition cursor-pointer">
+            随机抽查 20 词
+          </button>
+          <button id="copy-all-btn" type="button" class="text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-[#d6d0c4] bg-white hover:bg-[#f7f4ed] text-[#1e2421] transition cursor-pointer">
+            复制全文
+          </button>
+          <button id="export-csv-btn" type="button" class="text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-[#d6d0c4] bg-white hover:bg-[#f7f4ed] text-[#1e2421] transition cursor-pointer">
+            导出 CSV
+          </button>
+          <button id="print-menu-btn" type="button" class="text-xs sm:text-sm px-2.5 py-1.5 rounded-lg border border-[#1b4332] text-[#1b4332] bg-[#e9f2ec] hover:bg-[#dbeade] font-medium transition cursor-pointer">
+            打印 / 默写卷
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Search + Test Mode + Filters + Accent -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#f0ece3]">
+        <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+          <div class="relative flex-1 max-w-xs">
+            <input id="search-input" type="text" placeholder="搜索英文、中文释义或考点..."
+              class="w-full text-xs sm:text-sm pl-8 pr-7 py-1.5 rounded-lg border border-[#d9d4c9] bg-[#faf8f4] focus:bg-white focus:outline-none focus:border-[#1b4332]" />
+            <svg class="w-4 h-4 text-[#7c857f] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <button id="search-clear-btn" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-xs text-[#7c857f] hover:text-[#1e2421] cursor-pointer">✕</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1" id="filter-group">
+            <button type="button" data-filter="all" class="filter-btn active text-xs px-2.5 py-1 rounded-md border border-[#1b4332] bg-[#1b4332] text-white cursor-pointer">全部</button>
+            <button type="button" data-filter="unmastered" class="filter-btn text-xs px-2.5 py-1 rounded-md border border-[#d9d4c9] bg-white text-[#49544e] hover:bg-[#f4f1ea] cursor-pointer">未掌握</button>
+            <button type="button" data-filter="starred" class="filter-btn text-xs px-2.5 py-1 rounded-md border border-[#d9d4c9] bg-white text-[#49544e] hover:bg-[#f4f1ea] cursor-pointer">生词本 ★</button>
+            <button type="button" data-filter="tips" class="filter-btn text-xs px-2.5 py-1 rounded-md border border-[#d9d4c9] bg-white text-[#49544e] hover:bg-[#f4f1ea] cursor-pointer">熟词生义/考点</button>
+          </div>
+          <span id="match-count-label" class="text-xs text-[#5c6660] hidden sm:inline"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div class="inline-flex rounded-lg border border-[#d9d4c9] bg-[#faf8f4] p-0.5" id="test-mode-group">
+            <button type="button" data-mode="normal" class="mode-btn active text-xs px-2.5 py-1 rounded-md bg-[#1b4332] text-white font-medium cursor-pointer">正常</button>
+            <button type="button" data-mode="hide-zh" class="mode-btn text-xs px-2.5 py-1 rounded-md text-[#49544e] hover:text-[#1e2421] cursor-pointer">遮挡中文</button>
+            <button type="button" data-mode="hide-en" class="mode-btn text-xs px-2.5 py-1 rounded-md text-[#49544e] hover:text-[#1e2421] cursor-pointer">遮挡英文</button>
+          </div>
+          <button id="rehide-btn" type="button" class="hidden text-xs px-2 py-1 rounded-md border border-[#ebd7b0] bg-[#fdf6e9] text-[#8a6016] hover:bg-[#faecd1] cursor-pointer">
+            全部重遮
+          </button>
+          <button id="accent-toggle-btn" type="button" class="text-xs px-2 py-1 rounded-md border border-[#d9d4c9] bg-white text-[#49544e] hover:bg-[#f4f1ea] cursor-pointer" title="切换发音口音">
+            美音 US
+          </button>
+          <button id="collapse-mastered-btn" type="button" class="text-xs px-2 py-1 rounded-md border border-[#d9d4c9] bg-white text-[#49544e] hover:bg-[#f4f1ea] cursor-pointer" title="折叠已全部掌握的小节">
+            折叠已掌握小节
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1">
+    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-[#e5e1d8]">
+      <p class="text-base font-medium text-[#1e2421]">当前筛选条件下没有匹配的词条</p>
+      <p class="text-xs text-[#5c6660] mt-1">可以清空搜索关键词或切换回“全部”查看完整词表</p>
+      <button id="empty-reset-btn" type="button" class="mt-4 text-xs px-4 py-2 rounded-lg bg-[#1b4332] text-white cursor-pointer">恢复全部词条</button>
+    </div>
+
+    <div id="vocab-root" class="space-y-12"></div>
+
+    <!-- Usage Suggestions Footer -->
+    <section class="mt-14 pt-8 border-t border-[#dcd6c8]">
+      <h2 class="font-serif-title text-lg font-bold text-[#1b4332] mb-3">使用建议</h2>
+      <ol class="list-decimal pl-5 space-y-1.5 text-sm text-[#49544e] leading-relaxed">
+        <li>第一遍通读，只求“见到认识”，不背拼写；遇到不熟的点击卡片右上角 <strong>★</strong> 加入生词本，或点小喇叭听发音。</li>
+        <li>第二遍点开“<strong>遮挡中文</strong>”或“<strong>遮挡英文</strong>”，点击任意卡片即可单独揭晓答案，手机端也能轻松刷词。</li>
+        <li>第三遍重点扫第三部分主题词与 1.5 选项限定词——这两块直接决定主旨题和干扰项判断；高频词可点开“<strong>考点</strong>”看熟词生义与例句。</li>
+        <li>打印时支持三栏自动分页，也可选择“<strong>仅打印生词</strong>”或“<strong>挖空默写卷</strong>”，对折即可夹进错题本。</li>
+      </ol>
+    </section>
+  </main>
+
+  <!-- Quiz Modal -->
+  <div id="quiz-modal" class="no-print hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-[#e5e1d8] shadow-2xl max-w-lg w-full overflow-hidden">
+      <div class="bg-[#1b4332] text-white px-5 py-3.5 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif-title text-base font-bold">随机抽查 20 词</h3>
+          <p id="quiz-subtitle" class="text-xs text-white/75">检验瞬时认词反应速度</p>
+        </div>
+        <button id="quiz-close-btn" type="button" class="text-white/80 hover:text-white text-lg leading-none px-2 py-1 cursor-pointer">✕</button>
+      </div>
+
+      <!-- Quiz Setup -->
+      <div id="quiz-setup" class="p-5 space-y-4">
+        <p class="text-sm text-[#49544e]">选择抽查范围：</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" data-quiz-scope="all" class="quiz-start-btn p-3 rounded-xl border border-[#d9d4c9] hover:border-[#1b4332] hover:bg-[#f5f9f6] text-left cursor-pointer transition">
+            <div class="text-sm font-semibold text-[#1b4332]">全部词库随机 20 词</div>
+            <div class="text-xs text-[#5c6660] mt-0.5">适合日常综合滚雪球复习</div>
+          </button>
+          <button type="button" data-quiz-scope="weak" class="quiz-start-btn p-3 rounded-xl border border-[#ebd7b0] bg-[#fdf6e9] hover:border-[#c9963b] text-left cursor-pointer transition">
+            <div class="text-sm font-semibold text-[#8a6016]">仅未掌握 / 生词本</div>
+            <div class="text-xs text-[#7c6538] mt-0.5">专攻卡壳词（不足 20 词则全抽）</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Active Card -->
+      <div id="quiz-active" class="hidden p-5 space-y-4">
+        <div class="flex items-center justify-between text-xs text-[#5c6660]">
+          <span id="quiz-counter">第 1 / 20 题</span>
+          <span id="quiz-section-tag" class="px-2 py-0.5 rounded bg-[#e9f2ec] text-[#1b4332]"></span>
+        </div>
+        <div class="w-full h-1.5 bg-[#efeae0] rounded-full overflow-hidden">
+          <div id="quiz-progress" class="h-full bg-[#c9963b] transition-all duration-200" style="width: 5%"></div>
+        </div>
+
+        <div class="bg-[#faf8f4] border border-[#e5e1d8] rounded-xl p-6 text-center min-h-[170px] flex flex-col items-center justify-center">
+          <div class="flex items-center gap-2 justify-center">
+            <span id="quiz-en" class="text-2xl font-bold text-[#1e2421]"></span>
+            <button id="quiz-speak-btn" type="button" class="p-1.5 rounded-full hover:bg-[#e9f2ec] text-[#1b4332] cursor-pointer" title="朗读">
+              🔊
+            </button>
+          </div>
+          <div id="quiz-zh-box" class="hidden mt-4 pt-3 border-t border-[#e5e1d8] w-full">
+            <p id="quiz-zh" class="text-base text-[#1b4332] font-medium"></p>
+            <p id="quiz-tip" class="hidden text-xs text-[#8a6016] bg-[#fdf6e9] rounded-lg px-3 py-1.5 mt-2"></p>
+          </div>
+          <button id="quiz-reveal-btn" type="button" class="mt-4 text-xs px-4 py-1.5 rounded-lg border border-[#1b4332] text-[#1b4332] hover:bg-[#e9f2ec] cursor-pointer">
+            查看释义
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="quiz-dont-know-btn" type="button" class="py-2.5 rounded-xl border border-[#ebd7b0] bg-[#fdf6e9] hover:bg-[#faecd1] text-[#8a6016] text-sm font-medium cursor-pointer">
+            不熟 · 加生词本 ★
+          </button>
+          <button id="quiz-know-btn" type="button" class="py-2.5 rounded-xl bg-[#1b4332] hover:bg-[#122e22] text-white text-sm font-medium cursor-pointer">
+            认识 · 标已掌握 ✓
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Result -->
+      <div id="quiz-result" class="hidden p-6 text-center space-y-4">
+        <div class="text-3xl font-bold text-[#1b4332]" id="quiz-score-text">18 / 20</div>
+        <p class="text-sm text-[#5c6660]" id="quiz-summary-text"></p>
+        <div class="flex items-center justify-center gap-2.5 pt-2">
+          <button id="quiz-retry-btn" type="button" class="px-4 py-2 rounded-lg bg-[#1b4332] text-white text-sm cursor-pointer">再来一轮</button>
+          <button id="quiz-done-btn" type="button" class="px-4 py-2 rounded-lg border border-[#d9d4c9] text-sm cursor-pointer">返回词表</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print Options Modal -->
+  <div id="print-modal" class="no-print hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-[#e5e1d8] shadow-2xl max-w-md w-full overflow-hidden">
+      <div class="bg-[#1b4332] text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-serif-title text-base font-bold">选择打印模式</h3>
+        <button id="print-close-btn" type="button" class="text-white/80 hover:text-white text-lg leading-none px-2 py-1 cursor-pointer">✕</button>
+      </div>
+      <div class="p-5 space-y-2.5">
+        <button type="button" data-print-mode="all" class="print-exec-btn w-full p-3 rounded-xl border border-[#d9d4c9] hover:border-[#1b4332] hover:bg-[#f5f9f6] text-left cursor-pointer">
+          <div class="text-sm font-semibold text-[#1b4332]">全量三栏词表</div>
+          <div class="text-xs text-[#5c6660] mt-0.5">打印全部 852 词，自动三栏分页</div>
+        </button>
+        <button type="button" data-print-mode="unmastered" class="print-exec-btn w-full p-3 rounded-xl border border-[#d9d4c9] hover:border-[#1b4332] hover:bg-[#f5f9f6] text-left cursor-pointer">
+          <div class="text-sm font-semibold text-[#1b4332]">仅打印生词 / 未掌握</div>
+          <div class="text-xs text-[#5c6660] mt-0.5">过滤掉已掌握词条，只印你的专属生词本</div>
+        </button>
+        <button type="button" data-print-mode="dictation" class="print-exec-btn w-full p-3 rounded-xl border border-[#ebd7b0] bg-[#fdf6e9] hover:border-[#c9963b] text-left cursor-pointer">
+          <div class="text-sm font-semibold text-[#8a6016]">挖空默写卷</div>
+          <div class="text-xs text-[#7c6538] mt-0.5">隐藏中文释义并保留横线，直接印出来自测默写</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="no-print hide fixed bottom-6 left-1/2 z-50 bg-[#1e2421]/92 text-white text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-lg"></div>
+
+  <script>
+    // 高频熟词生义 / 考点提示库
+    const STUDY_TIPS = {
+      "suggest": "考点：在推断题干中常考“暗示、表明”（不接虚拟语气），而非“建议”。例：The study suggests that...（研究表明……）",
+      "present": "熟词生义：作动词意为“呈现、颁发、提出”；作形容词意为“出席的、当前的”；作名词意为“礼物”。",
+      "concern": "考点：be concerned about 担心；be concerned with 涉及、与……有关；as far as...be concerned 就……而言。",
+      "infer": "避坑：推断题（infer/imply）必须基于原文合理一步推导，原文直接复述的原句或过度脑补的选项均不选。",
+      "mainly": "考点：题干出现 mainly / best title 时，选项必须覆盖全文主旨，局部细节一律排除。",
+      "few": "陷阱限定词：few / little 表否定（几乎没有），a few / a little 表肯定（有一些），选项偷换常在此设错。",
+      "a few": "陷阱限定词：a few 修饰可数名词，表肯定“几个”，注意与否定词 few 区分。",
+      "little": "陷阱限定词：little 修饰不可数名词表“几乎没有（否定）”；作形容词也可表“小的”。",
+      "a little": "陷阱限定词：表肯定“一点儿”，也可修饰形容词/副词比较级（a little better）。",
+      "rather than": "考点：A rather than B 表示“是 A 而不是 B”，选项常把 A 和 B 位置颠倒来设干扰项。",
+      "instead of": "考点：介词短语，意为“代替、而不是”，后接名词或动名词。",
+      "available": "高频应用文词：意为“可获得的、可用的、有空的”。例：Tickets are available online.（可在线购票）",
+      "fee": "区分：fee 指服务费/报名费/学费；fare 指车船机票费；price 指商品价格。",
+      "turn": "熟词生义：在记叙文中常考“转折点（turning point）”或“轮流（take turns）”；turn out 结果是。",
+      "figure": "熟词生义：作名词意为“人物、数字、身材”；作动词 figure out 意为“弄明白、计算出”。",
+      "at times": "辨析：at times 偶尔；at a time 每次；at one time 曾经；in no time 立刻。",
+      "at a time": "辨析：每次（如 two at a time 每次两个）；注意与 at times（偶尔）区分。",
+      "at one time": "辨析：曾经、一度（常对应一般过去时）。",
+      "in time": "辨析：in time 及时（赶得上）；on time 准时（不早不晚）。",
+      "not…until…": "考点：until 前加 not 译为“直到……才”，注意倒装句型 Not until... did he...。",
+      "day by day": "辨析：day by day 强调“一天天渐变”（常与变化动词连用）；day after day 强调“日复一日重复”。",
+      "day after day": "辨析：日复一日，强调动作或状态的枯燥重复。",
+      "sometime": "四胞胎辨析：sometime（无 s 无空格）= 将来/过去某个时候（时间点）。",
+      "sometimes": "四胞胎辨析：sometimes（有 s 无空格）= 有时候（频率）。",
+      "some time": "四胞胎辨析：some time（无 s 有空格）= 一段时间（常接 for）。",
+      "some times": "四胞胎辨析：some times（有 s 有空格）= 几次、几倍。",
+      "resolve": "熟词生义：作动词除“解决（问题）”外，在人物成长文中常考“决心、决定”。",
+      "tough": "熟词生义：形容事时意为“艰难的、棘手的”；形容人时意为“坚强的、坚韧的”；形容肉类指“老的、嚼不动的”。",
+      "appreciate": "高频考点：在记叙文态度题中常考“感激；欣赏；理解（意识到……的重要性）”，后接动名词。",
+      "accompany": "应用文/记叙文高频：陪伴（sb.）、伴奏；be accompanied by 由……陪同/伴随。",
+      "make a difference": "主题升华高频句：带来改变、产生重要影响（常用于公益、善意类记叙文尾段主旨）。",
+      "raise": "熟词生义：饲养、抚养、筹集（资金）、提高、提出（问题）。",
+      "save": "熟词生义：拯救、储蓄、节约、免去（麻烦）。",
+      "treat": "熟词生义：对待、医治、款待；作名词意为“乐事、请客”。",
+      "manage": "考点：manage to do sth. 强调“设法成功做成某事”（= succeed in doing），不同于 try to do。",
+      "mean": "熟词生义：作动词意为“意味着、打算”；作形容词意为“吝啬的、刻薄的”。",
+      "fine": "熟词生义：作形容词意为“晴朗的、健康的、极好的”；作名词/动词意为“罚款”（应用文规则类常考）。",
+      "case": "熟词生义：事例、情况、案件、箱子；in case 万一；in that case 既然那样。"
+    };
+
+    // 完整 4 大部分、852 词条数据
+    const VOCAB_DATA = [
+      {
+        id: "part1",
+        num: "PART 01",
+        title: "阅读题干指令词",
+        navTitle: "一 · 题干指令词",
+        desc: "先看懂题目在问什么，再回原文找。七类问法对应七种定位方式。",
+        sections: [
+          {
+            id: "1.1",
+            title: "基础疑问与细节题",
+            sub: "看懂题目到底问什么",
+            groups: [
+              {
+                name: "",
+                items: [
+                  ["what", "什么"], ["who", "谁"], ["whom", "谁（宾格）"], ["whose", "谁的"],
+                  ["where", "在哪里"], ["when", "何时"], ["why", "为什么"], ["how", "如何，怎样"],
+                  ["how long", "多久（时长）"], ["how soon", "还要多久（将来）"], ["how often", "多久一次（频率）"], ["how many / how much", "多少"],
+                  ["which", "哪一个"], ["according to", "根据"], ["mention", "提到"], ["refer to", "指的是"],
+                  ["describe", "描述"], ["state", "陈述，说明"], ["show", "表明，展示"], ["express", "表达"],
+                  ["inform", "通知，告知"], ["explain", "解释"], ["introduce", "介绍"], ["list", "列出"],
+                  ["present", "呈现"], ["find out", "查明"], ["learn from", "从……得知"], ["notice", "注意到"],
+                  ["observe", "观察到"], ["quote", "引用"], ["focus on", "聚焦于"], ["concern", "涉及，关于"]
+                ]
+              }
+            ]
+          },
+          {
+            id: "1.2",
+            title: "判断与推断题",
+            sub: "推断题只认原文能推出的那一步",
+            groups: [
+              {
+                name: "",
+                items: [
+                  ["true", "正确的"], ["correct", "准确的"], ["false / wrong", "错误的"], ["right", "对的"],
+                  ["infer", "推断"], ["imply", "暗示"], ["suggest", "暗示；表明"], ["indicate", "表明，预示"],
+                  ["conclude", "得出结论"], ["conclusion", "结论"], ["probably", "大概"], ["likely", "可能的"],
+                  ["possible", "可能的"], ["possibly", "也许"], ["it can be known that…", "由此可知"], ["we can infer that…", "我们可以推断"],
+                  ["be inferred from", "从……推断出"]
+                ]
+              }
+            ]
+          },
+          {
+            id: "1.3",
+            title: "主旨、标题、目的、态度题",
+            sub: "答案必须覆盖全文，不能只是某一段",
+            groups: [
+              {
+                name: "",
+                items: [
+                  ["purpose", "目的"], ["aim", "目标"], ["goal", "目标"], ["intend", "旨在"],
+                  ["intention", "意图"], ["main idea", "主旨"], ["mainly", "主要地"], ["mainly tell us", "主要告诉我们"],
+                  ["best title", "最佳标题"], ["theme", "主题"], ["topic", "话题"], ["subject", "对象；主题"],
+                  ["meaning", "含义"], ["mean", "意思是"], ["underlined", "划线的"], ["attitude", "态度"],
+                  ["feel", "感觉"], ["feeling", "感受"], ["emotion", "情绪"], ["opinion", "看法"],
+                  ["view", "观点"], ["thought", "想法"], ["reaction", "反应"], ["response", "回应"],
+                  ["prefer", "更喜欢"]
+                ]
+              }
+            ]
+          },
+          {
+            id: "1.4",
+            title: "答题指令词",
+            sub: "决定你要交什么形式的答案",
+            groups: [
+              {
+                name: "",
+                items: [
+                  ["the following", "下列的"], ["choose", "选择"], ["decide", "判定"], ["complete", "完成"],
+                  ["match", "匹配"], ["fill in", "填写"], ["summarize", "概括"], ["sum up", "总结"],
+                  ["sort out", "梳理"], ["add", "补充"], ["change", "修改"]
+                ]
+              }
+            ]
+          },
+          {
+            id: "1.5",
+            title: "选项陷阱限定词",
+            sub: "排除项几乎都死在这些词上",
+            groups: [
+              {
+                name: "",
+                items: [
+                  ["all", "全部"], ["none", "全都不"], ["both", "两者都"], ["either", "两者任一"],
+                  ["neither", "两者都不"], ["some", "一些"], ["most", "大多数"], ["many", "许多"],
+                  ["few", "很少（否）"], ["a few", "几个（肯）"], ["little", "几乎没有（否）"], ["a little", "一点（肯）"],
+                  ["only", "仅仅"], ["just", "只是"], ["even", "甚至"], ["especially", "尤其"],
+                  ["mainly", "主要"], ["mostly", "多半"], ["almost", "几乎"], ["nearly", "将近"],
+                  ["hardly", "几乎不"], ["seldom", "很少"], ["rarely", "罕有"], ["never", "从不"],
+                  ["always", "总是"], ["often", "经常"], ["sometimes", "有时"], ["at least", "至少"],
+                  ["at most", "至多"], ["more than", "多于"], ["less than", "少于"], ["rather than", "而不是"],
+                  ["instead of", "代替，而不是"]
+                ]
+              }
+            ]
+          },
+          {
+            id: "1.6",
+            title: "应用文专属题干词",
+            sub: "通知、邀请、招募类文章的高频题眼",
+            groups: [
+              {
+                name: "",
+                items: [
+                  ["invite", "邀请"], ["invitation", "邀请函"], ["require", "要求"], ["requirement", "要求"],
+                  ["request", "请求"], ["advice / suggestion / tip", "建议"], ["warn", "警告"], ["remind", "提醒"],
+                  ["reminder", "提示"], ["rule", "规定"], ["regulation", "规章"], ["notice", "通知"],
+                  ["announce", "宣布"], ["announcement", "通告"], ["activity", "活动"], ["program", "项目"],
+                  ["service", "服务"], ["fee", "费用"], ["cost", "花费"], ["free", "免费的"],
+                  ["available", "可获取的；有空的"], ["sign up for", "报名"], ["join / take part in", "参加"], ["deadline", "截止日期"],
+                  ["limit", "限制"], ["offer", "提供"], ["provide", "提供"], ["benefit", "有益于；好处"],
+                  ["advantage", "好处"], ["disadvantage", "弊端"]
+                ]
+              }
+            ]
+          },
+          {
+            id: "1.7",
+            title: "记叙文情节题干词",
+            sub: "问“发生了什么”时，答案多在时间轴上",
+            groups: [
+              {
+                name: "",
+                items: [
+                  ["happen", "发生"], ["occur", "发生"], ["take place", "发生"], ["process", "过程"],
+                  ["development", "发展"], ["change", "变化"], ["turn", "转折"], ["cause", "起因"],
+                  ["result", "结果"], ["influence", "影响"], ["effect", "影响"], ["lead to", "导致"],
+                  ["contribute to", "促成"], ["character", "人物"], ["hero", "主人公"], ["figure", "人物"],
+                  ["scene", "场景"], ["plot", "情节"], ["detail", "细节"], ["event", "事件"]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "part2",
+        num: "PART 02",
+        title: "时间词组与时间连词",
+        navTitle: "二 · 时间词组",
+        desc: "记叙文的顺序感全靠这一组词：介词定时态，连词定先后，频率定“一次还是一贯”。",
+        sections: [
+          {
+            id: "2.1",
+            title: "介词 + 时间",
+            sub: "先看介词，再定时态",
+            groups: [
+              {
+                name: "AT + 时刻（具体钟点与短暂瞬间，记固定搭配）",
+                items: [
+                  ["at dawn", "在黎明"], ["at sunrise", "在日出"], ["at sunset", "在日落"],
+                  ["at dusk", "在黄昏"], ["at noon", "在正午"], ["at midnight", "在午夜"],
+                  ["at daybreak", "在破晓"]
+                ]
+              },
+              {
+                name: "AT + 固定说法（时间点 + 固定说法，整体记，别逐词译）",
+                items: [
+                  ["at that time", "在那时"], ["at this time", "在这时"], ["at the moment", "此刻"],
+                  ["at the same time", "同时"], ["at any time", "在任何时候"], ["at times", "偶尔"],
+                  ["at a time", "每次"], ["at one time", "曾经"], ["at no time", "绝不"],
+                  ["at once", "立刻"]
+                ]
+              },
+              {
+                name: "ON + 具体某天 / 带修饰的早中晚",
+                items: [
+                  ["on rainy days", "在雨天"], ["on weekends", "在周末"], ["on weekdays", "在工作日"],
+                  ["on Christmas Day", "在圣诞节当天"], ["on the eve of", "在……前夕"], ["on a snowy afternoon", "在一个下雪的下午"]
+                ]
+              },
+              {
+                name: "IN + 年 / 月 / 季节 / 泛指早中晚",
+                items: [
+                  ["in spring / summer / autumn / winter", "在春 / 夏 / 秋 / 冬"], ["in the daytime", "在白天"],
+                  ["in the past", "在过去"], ["in the future", "在将来"], ["in recent years", "近年来"],
+                  ["in the past few years", "在过去几年"], ["in a short while", "一会儿之后"], ["in advance", "提前"],
+                  ["in time", "及时"], ["in no time", "立刻"]
+                ]
+              },
+              {
+                name: "FOR + 一段时间（答 how long，主句多用完成时）",
+                items: [
+                  ["for a while", "一会儿"], ["for a moment", "片刻"], ["for ages", "很久"], ["for the time being", "暂时"]
+                ]
+              },
+              {
+                name: "SINCE + 时间起点（答 how long 的另一种问法）",
+                items: [
+                  ["since then", "从那以后"], ["since childhood", "自童年起"], ["since graduation", "毕业后"], ["since the beginning", "从一开始"]
+                ]
+              },
+              {
+                name: "BY + 截止时间（答“到某时已完成”）",
+                items: [
+                  ["by then", "到那时"], ["by now", "到现在为止"], ["by the end of", "在……末尾"]
+                ]
+              },
+              {
+                name: "UNTIL / BEFORE / AFTER（until 前加 not 意思反过来）",
+                items: [
+                  ["until / till", "直到"], ["not…until…", "直到……才"], ["before", "在……之前"], ["after", "在……之后"]
+                ]
+              }
+            ]
+          },
+          {
+            id: "2.2",
+            title: "叙事顺序词组",
+            sub: "记叙文的时间线索，按出场顺序记",
+            groups: [
+              {
+                name: "",
+                items: [
+                  ["at first / at the beginning / to begin with", "起初"], ["originally", "原先"], ["previously", "先前"], ["earlier", "早些时候"],
+                  ["then", "然后"], ["next", "接下来"], ["after that", "在那之后"], ["afterwards", "后来"],
+                  ["later", "稍后"], ["a moment later", "片刻之后"], ["some time later", "过一段时间"], ["soon", "很快"],
+                  ["shortly after", "在……之后不久"], ["before long", "不久之后"], ["long before", "很久以前"], ["meanwhile / in the meantime", "与此同时"],
+                  ["suddenly / all of a sudden", "突然"], ["abruptly", "骤然"], ["before I knew it", "不知不觉"], ["finally / at last / in the end / eventually", "最后，终于"]
+                ]
+              }
+            ]
+          },
+          {
+            id: "2.3",
+            title: "频率词组",
+            sub: "从“总是”排到“从不”，选项常在这里做手脚",
+            groups: [
+              {
+                name: "",
+                items: [
+                  ["always", "总是"], ["usually", "通常"], ["generally", "大体上"], ["often", "经常"],
+                  ["frequently", "频繁"], ["regularly", "定期"], ["sometimes", "有时"], ["at times", "偶尔"],
+                  ["from time to time", "时不时"], ["once in a while / occasionally", "偶尔"], ["seldom / rarely", "很少"], ["hardly / scarcely", "几乎不"],
+                  ["never", "从不"], ["once", "一次；曾经"], ["twice", "两次"], ["three times", "三次"],
+                  ["every day / week / month", "每天 / 周 / 月"], ["every other day", "每隔一天"], ["every two days", "每两天"]
+                ]
+              }
+            ]
+          },
+          {
+            id: "2.4",
+            title: "时间跨度与阶段",
+            sub: "判断“渐变”还是“重复”，主旨题很吃这个",
+            groups: [
+              {
+                name: "",
+                items: [
+                  ["over the years", "多年来"], ["over the past decade", "在过去十年"], ["over time", "随着时间推移"], ["with time going by / as time goes by", "随着时光流逝"],
+                  ["during the holiday / trip", "在假期 / 旅途当中"], ["during this period", "在这段时期"], ["throughout the year", "一整年"], ["throughout his life", "一生当中"],
+                  ["all day long", "一整天"], ["the whole day", "全天"], ["day by day", "一天天（渐变）"], ["day after day", "日复一日（重复）"],
+                  ["year by year", "逐年"], ["year after year", "年复一年"], ["from then on", "从那时起"], ["from that moment on", "从那一刻起"],
+                  ["from now on", "从今往后"]
+                ]
+              }
+            ]
+          },
+          {
+            id: "2.5",
+            title: "时间引导连词（状语从句）",
+            sub: "从句时态常常反过来暴露主句时间",
+            groups: [
+              {
+                name: "",
+                items: [
+                  ["when", "当……时"], ["while", "当……时（延续动作）"], ["as", "随着；因为"], ["once", "一旦"],
+                  ["whenever", "无论何时"], ["since", "自从"], ["until", "直到"], ["before", "在……前"],
+                  ["after", "在……后"], ["as soon as", "一……就"], ["the moment / the minute (that)", "一……就"], ["immediately", "一……就"]
+                ]
+              }
+            ]
+          },
+          {
+            id: "2.6",
+            title: "易混四胞胎",
+            sub: "只差一个空格，意思完全不同，阅读里必须一眼分清",
+            groups: [
+              {
+                name: "",
+                items: [
+                  ["sometime", "adv. 某个时候（指时间点）"],
+                  ["sometimes", "adv. 有时候（指频率）"],
+                  ["some time", "短语 一段时间（a period of time）"],
+                  ["some times", "短语 几次，几倍"]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "part3",
+        num: "PART 03",
+        title: "三大主题语境核心词",
+        navTitle: "三 · 主题语境词",
+        desc: "主旨题、标题题、态度题的答案池。先判断文章属于哪一类，再往对应词群里靠。",
+        sections: [
+          {
+            id: "3.1",
+            title: "人与自我",
+            sub: "成长、品格、心态、学习 · 成长类文章的主旨几乎都落在这里",
+            groups: [
+              {
+                name: "意志与奋斗",
+                items: [
+                  ["perseverance", "n. 毅力"], ["persevere", "v. 坚持"], ["persist", "v. 坚持"], ["insist", "v. 坚持认为"],
+                  ["determination", "n. 决心"], ["determined", "adj. 坚定的"], ["resolve", "n. / v. 决心"], ["ambition", "n. 志向"],
+                  ["aspiration", "n. 追求"], ["courage", "n. 勇气"], ["bravery", "n. 勇敢"], ["brave", "adj. 勇敢的"],
+                  ["bold", "adj. 大胆的"], ["willpower", "n. 意志力"], ["fortitude", "n. 坚韧"], ["struggle", "v. / n. 挣扎，努力"],
+                  ["strive", "v. 奋力"], ["attempt", "v. / n. 尝试"], ["challenge", "n. / v. 挑战"], ["overcome", "v. 克服"],
+                  ["surmount", "v. 克服"], ["conquer", "v. 战胜"], ["endure", "v. 熬过"], ["tough", "adj. 坚强的；艰难的"],
+                  ["hardship", "n. 苦难"], ["barrier / obstacle", "n. 障碍"], ["setback", "n. 挫折"], ["failure", "n. 失败"],
+                  ["defeat", "n. / v. 挫败"], ["succeed", "v. 成功"], ["success", "n. 成功"], ["successful", "adj. 成功的"],
+                  ["achieve", "v. 实现"], ["achievement", "n. 成就"], ["accomplish", "v. 完成"], ["accomplishment", "n. 成果"],
+                  ["reach one's goal", "达成目标"], ["realize one's dream", "实现梦想"]
+                ]
+              },
+              {
+                name: "自我认知与成长",
+                items: [
+                  ["growth", "n. 成长"], ["develop", "v. 培养，发展"], ["development", "n. 发展"], ["transform", "v. 蜕变"],
+                  ["transformation", "n. 转变"], ["improve", "v. 改善"], ["improvement", "n. 进步"], ["progress", "n. / v. 进步"],
+                  ["reflect", "v. 反思"], ["reflection", "n. 反思"], ["realize", "v. 意识到"], ["recognize", "v. 认清"],
+                  ["admit", "v. 承认"], ["accept", "v. 接纳"], ["acceptance", "n. 接纳"], ["understand", "v. 理解"],
+                  ["self-awareness", "n. 自我认知"], ["self-confidence", "n. 自信"], ["confidence", "n. 信心"], ["confident", "adj. 自信的"],
+                  ["self-respect", "n. 自尊"], ["pride", "n. 自豪"], ["proud", "adj. 自豪的"], ["modest", "adj. 谦虚的"],
+                  ["modesty", "n. 谦逊"], ["balance", "n. / v. 平衡"]
+                ]
+              },
+              {
+                name: "情绪感受（正）",
+                items: [
+                  ["calm", "adj. 平静的"], ["relaxed", "adj. 放松的"], ["peaceful", "adj. 平和的"],
+                  ["delighted / pleased / cheerful / joyful", "adj. 开心的"], ["thrilled", "adj. 狂喜，激动"],
+                  ["excited", "adj. 兴奋的"], ["hopeful", "adj. 充满希望的"], ["optimistic", "adj. 乐观的"],
+                  ["satisfied / content", "adj. 满意的"], ["grateful", "adj. 感恩的"]
+                ]
+              },
+              {
+                name: "情绪感受（负）",
+                items: [
+                  ["anxious / worried / uneasy", "adj. 焦虑不安"], ["nervous / tense", "adj. 紧张"], ["upset", "adj. 心烦，沮丧"],
+                  ["depressed", "adj. 消沉"], ["discouraged", "adj. 泄气"], ["frustrated", "adj. 受挫，懊恼"],
+                  ["disappointed", "adj. 失望"], ["disappointment", "n. 失望"], ["regret", "v. / n. 后悔"],
+                  ["ashamed", "adj. 羞愧"], ["guilty", "adj. 内疚"], ["embarrassed", "adj. 尴尬"],
+                  ["confused / puzzled", "adj. 困惑"], ["surprised / astonished / shocked", "adj. 惊讶，震撼"],
+                  ["hopeless", "adj. 无望"], ["pessimistic", "adj. 悲观"]
+                ]
+              },
+              {
+                name: "学习、习惯与健康",
+                items: [
+                  ["concentrate / focus", "v. 专注"], ["attention", "n. 注意力"], ["devote", "v. 投入"], ["devotion", "n. 投入"],
+                  ["dedicate", "v. 投身"], ["effort", "n. 努力"], ["make efforts", "付出努力"], ["habit", "n. 习惯"],
+                  ["routine", "n. 日常惯例"], ["discipline", "n. 纪律"], ["self-discipline", "n. 自律"], ["schedule", "n. 日程"],
+                  ["arrange", "v. 安排"], ["arrangement", "n. 安排"], ["prefer", "v. 更喜欢"], ["preference", "n. 偏好"],
+                  ["interest", "n. 兴趣"], ["hobby", "n. 爱好"], ["healthy", "adj. 健康的"], ["health", "n. 健康"],
+                  ["energetic", "adj. 精力充沛"], ["active", "adj. 积极活跃"], ["lazy", "adj. 懒惰"], ["tired", "adj. 疲惫"],
+                  ["exhausted", "adj. 筋疲力尽"]
+                ]
+              },
+              {
+                name: "抉择与担当",
+                items: [
+                  ["choose", "v. 选择"], ["choice", "n. 选择"], ["decision", "n. 决定"], ["decide", "v. 决定"],
+                  ["responsibility", "n. 责任"], ["responsible", "adj. 有责任心的"], ["dare", "v. 敢于"], ["risk", "n. / v. 冒险"]
+                ]
+              }
+            ],
+            themeSentences: [
+              ["learn valuable lessons from the experience", "从经历中学到宝贵教训"],
+              ["grow through difficulties", "在困境中成长"],
+              ["never give up in face of setbacks", "面对挫折永不放弃"]
+            ]
+          },
+          {
+            id: "3.2",
+            title: "人与社会",
+            sub: "人际、善意、志愿、文化、校园、公德 · 善意与改变他人，是这类文章的共同落点",
+            groups: [
+              {
+                name: "人际温情",
+                items: [
+                  ["kindness", "n. 善意"], ["kind", "adj. 善良的"], ["warmth", "n. 温暖"], ["care", "v. / n. 关心"],
+                  ["caring", "adj. 体贴的"], ["considerate / thoughtful", "adj. 体贴周到"], ["helpful", "adj. 乐于助人的"], ["generous", "adj. 慷慨"],
+                  ["generosity", "n. 慷慨"], ["gentle", "adj. 温和"], ["sincere", "adj. 真诚"], ["sincerity", "n. 真诚"],
+                  ["honest", "adj. 诚实"], ["honesty", "n. 诚实"], ["trust", "v. / n. 信任"], ["faith", "n. 信赖"],
+                  ["respect", "v. / n. 尊重"], ["respectful", "adj. 恭敬的"], ["tolerate", "v. 包容"], ["tolerance", "n. 包容"],
+                  ["forgive", "v. 原谅"], ["forgiveness", "n. 宽恕"], ["comfort / console", "v. 安慰"], ["encourage", "v. 鼓励"],
+                  ["encouragement", "n. 鼓励"], ["inspire", "v. 鼓舞"], ["inspiration", "n. 鼓舞人心的人或事"], ["support", "v. / n. 支持"],
+                  ["supportive", "adj. 支持的"], ["aid / assist", "v. 援助"], ["assistance", "n. 帮助"], ["offer help / reach out", "伸出援手"],
+                  ["friendship", "n. 友谊"], ["companion", "n. 伙伴"], ["companionship", "n. 陪伴"], ["accompany", "v. 陪伴"],
+                  ["harmony", "n. 和谐"], ["harmonious", "adj. 和谐的"], ["gratitude", "n. 感激"], ["appreciate", "v. 感激，欣赏"],
+                  ["appreciation", "n. 感谢"]
+                ]
+              },
+              {
+                name: "志愿、公益与社区",
+                items: [
+                  ["volunteer", "n. 志愿者；v. 志愿"], ["voluntary", "adj. 志愿的"], ["serve", "v. 服务"], ["service", "n. 服务"],
+                  ["donate", "v. 捐赠"], ["donation", "n. 捐赠"], ["contribute", "v. 贡献"], ["contribution", "n. 贡献"],
+                  ["devote to", "奉献于"], ["community", "n. 社区"], ["neighbourhood", "n. 街区"], ["neighbour", "n. 邻居"],
+                  ["organize", "v. 组织"], ["organization", "n. 组织"], ["organizer", "n. 组织者"], ["participate", "v. 参与"],
+                  ["participation", "n. 参与"], ["take part in / join / sign up for", "参加，报名"], ["register", "v. 登记"], ["recruit", "v. 招募"],
+                  ["activity", "n. 活动"], ["event", "n. 大型活动"], ["project", "n. 项目"], ["mission", "n. 使命"],
+                  ["make a difference", "带来改变"]
+                ]
+              },
+              {
+                name: "校园活动",
+                items: [
+                  ["campus", "n. 校园"], ["schoolmate", "n. 校友"], ["classmate", "n. 同学"], ["lecture", "n. 讲座"],
+                  ["speech", "n. 演讲"], ["competition / contest", "n. 比赛"], ["race", "n. 赛跑"], ["exhibition", "n. 展览"],
+                  ["show / performance", "n. 演出"], ["club", "n. 社团"], ["workshop", "n. 研习会"], ["training", "n. 培训"]
+                ]
+              },
+              {
+                name: "文化交流",
+                items: [
+                  ["culture", "n. 文化"], ["cultural", "adj. 文化的"], ["tradition", "n. 传统"], ["traditional", "adj. 传统的"],
+                  ["custom", "n. 风俗"], ["folk", "adj. 民间的"], ["festival", "n. 节日"], ["celebrate", "v. 庆祝"],
+                  ["celebration", "n. 庆典"], ["ceremony", "n. 仪式"], ["origin", "n. 起源"], ["history", "n. 历史"],
+                  ["heritage", "n. 遗产"], ["art", "n. 艺术"], ["painting", "n. 绘画"], ["music", "n. 音乐"],
+                  ["literature", "n. 文学"], ["communicate", "v. 沟通"], ["communication", "n. 交流"], ["exchange", "n. / v. 交换，交流"],
+                  ["cross-cultural", "adj. 跨文化的"], ["promote", "v. 弘扬"], ["spread", "v. 传播"]
+                ]
+              },
+              {
+                name: "社会公德",
+                items: [
+                  ["fair", "adj. 公平的"], ["fairness", "n. 公平"], ["justice", "n. 公正"],
+                  ["polite", "adj. 礼貌的"], ["politeness", "n. 礼貌"], ["courtesy", "n. 礼仪"]
+                ]
+              }
+            ],
+            themeSentences: [
+              ["the power of kindness", "善意的力量"],
+              ["bring warmth to others", "给他人带去温暖"],
+              ["make a difference to the community", "为社区贡献力量"]
+            ]
+          },
+          {
+            id: "3.3",
+            title: "人与自然",
+            sub: "野外、动植物、环保、生命 · 从“探险”写到“敬畏”，主旨多半在后半段",
+            groups: [
+              {
+                name: "自然地貌与天气",
+                items: [
+                  ["nature", "n. 大自然"], ["natural", "adj. 自然的"], ["wild", "adj. 野生的；荒凉的"], ["wilderness", "n. 荒野"],
+                  ["forest", "n. 森林"], ["wood", "n. 树林"], ["mountain", "n. 山脉"], ["hill", "n. 小山"],
+                  ["valley", "n. 山谷"], ["river", "n. 河流"], ["stream", "n. 小溪"], ["lake", "n. 湖"],
+                  ["ocean / sea", "n. 海洋"], ["coast", "n. 海岸"], ["beach", "n. 海滩"], ["island", "n. 岛屿"],
+                  ["desert", "n. 沙漠"], ["grassland", "n. 草原"], ["land", "n. 陆地"], ["soil", "n. 土壤"],
+                  ["rock", "n. 岩石"], ["plant", "n. 植物；v. 种植"], ["flower", "n. 花"], ["leaf (pl. leaves)", "n. 叶子"],
+                  ["root", "n. 根"], ["branch", "n. 树枝"], ["climate", "n. 气候"], ["weather", "n. 天气"],
+                  ["sunshine", "n. 阳光"], ["rain", "n. 雨"], ["wind", "n. 风"], ["storm", "n. 暴风雨"],
+                  ["snow", "n. 雪"], ["fog", "n. 雾"]
+                ]
+              },
+              {
+                name: "动物与生存",
+                items: [
+                  ["wildlife", "n. 野生动物"], ["creature", "n. 生灵，生物"], ["animal", "n. 动物"], ["bird", "n. 鸟"],
+                  ["insect", "n. 昆虫"], ["species", "n. 物种"], ["habitat", "n. 栖息地"], ["survive", "v. 存活"],
+                  ["survival", "n. 生存"], ["survivor", "n. 幸存者"], ["feed", "v. 喂食"], ["raise", "v. 饲养"],
+                  ["rescue", "v. / n. 营救"], ["save", "v. 拯救；节约"], ["care for", "照料"], ["treat", "v. 医治，照料"]
+                ]
+              },
+              {
+                name: "环保与保护",
+                items: [
+                  ["protect", "v. 保护"], ["protection", "n. 保护"], ["preserve", "v. 保护，保全"], ["conserve", "v. 节约，保护"],
+                  ["conservation", "n. 生态保护"], ["pollute", "v. 污染"], ["pollution", "n. 污染"], ["rubbish / garbage / litter", "n. 垃圾"],
+                  ["waste", "n. 废弃物；v. 浪费"], ["reduce", "v. 减少"], ["reuse", "v. 重复利用"], ["recycle", "v. 回收"],
+                  ["recyclable", "adj. 可回收的"], ["eco-friendly / green", "adj. 环保的"], ["destroy", "v. 破坏"], ["damage / harm", "v. / n. 损害"],
+                  ["balance", "n. 平衡"], ["the balance of nature", "自然平衡"], ["environment", "n. 环境"], ["environmental", "adj. 环境的"]
+                ]
+              },
+              {
+                name: "户外与探险",
+                items: [
+                  ["adventure", "n. 冒险"], ["adventurous", "adj. 爱冒险的"], ["explore", "v. 探索"], ["exploration", "n. 探索"],
+                  ["hike", "v. / n. 徒步"], ["camp", "v. / n. 露营"], ["climb", "v. / n. 攀登"], ["journey", "n. 长途旅程"],
+                  ["trip", "n. 短途出行"], ["travel", "v. / n. 旅行"], ["route", "n. 路线"], ["risk", "n. / v. 风险"],
+                  ["danger", "n. 危险"], ["dangerous", "adj. 危险的"], ["safe", "adj. 安全的"], ["safety", "n. 安全"],
+                  ["escape", "v. / n. 逃离"]
+                ]
+              },
+              {
+                name: "感悟主旨词",
+                items: [
+                  ["respect", "v. / n. 尊重"], ["respect life", "敬畏生命"], ["value", "v. 珍视；n. 价值"],
+                  ["treasure", "v. 珍惜"], ["beauty", "n. 美好"], ["wonder", "n. 奇妙"],
+                  ["amazed / astonished", "adj. 惊叹，震撼"], ["marvel at", "惊叹于"], ["precious", "adj. 珍贵的"]
+                ]
+              }
+            ],
+            themeSentences: [
+              ["show respect for every living thing", "敬畏每一个生命"],
+              ["protect wildlife and natural environment", "保护野生动植物与自然环境"]
+            ]
+          }
+        ]
+      },
+      {
+        id: "part4",
+        num: "PART 04",
+        title: "全题材通用基础词",
+        navTitle: "四 · 通用基础词",
+        desc: "所有文章的底层骨架，必须一眼认出、不假思索。按词性归堆，适合每天扫一遍。",
+        sections: [
+          {
+            id: "4.1",
+            title: "名词",
+            sub: "文章的话题骨架",
+            groups: [
+              {
+                name: "",
+                items: [
+                  ["thing", "事情，东西"], ["matter", "事情；问题"], ["fact", "事实"], ["truth", "真相"],
+                  ["reason", "理由"], ["cause", "起因"], ["result", "结果"], ["effect", "影响"],
+                  ["change", "变化"], ["chance", "机会"], ["choice", "选择"], ["idea", "想法"],
+                  ["opinion", "看法"], ["view", "观点"], ["thought", "想法"], ["message", "消息"],
+                  ["news", "新闻"], ["information", "信息"], ["advice / suggestion / tip", "建议"], ["problem", "难题"],
+                  ["question", "问题"], ["trouble", "麻烦"], ["difficulty", "困难"], ["ability", "能力"],
+                  ["skill", "技能"], ["knowledge", "知识"], ["experience", "经历；经验"], ["lesson", "教训；课"],
+                  ["meaning", "含义"], ["purpose", "目的"], ["goal", "目标"], ["way", "方式；道路"],
+                  ["method", "方法"], ["step", "步骤"], ["part", "部分"], ["side", "方面"],
+                  ["point", "要点"], ["example", "例子"], ["case", "事例"], ["situation", "处境"],
+                  ["condition", "状况"], ["time", "时间；次数"], ["moment", "片刻"], ["period", "一段时期"],
+                  ["place", "地方"], ["space", "空间"], ["world", "世界"], ["life", "生命；生活"],
+                  ["people", "人们"], ["person", "人"], ["group", "群体"], ["team", "团队"],
+                  ["number", "数字"], ["amount", "数量"], ["kind / type / sort", "种类"]
+                ]
+              }
+            ]
+          },
+          {
+            id: "4.2",
+            title: "动词",
+            sub: "按“动作—心理—结果”三段记",
+            groups: [
+              {
+                name: "",
+                items: [
+                  ["be (am / is / are / was / were)", "是，存在"], ["have / has / had", "拥有；经历"], ["do / does / did", "做"], ["make", "制作；使得"],
+                  ["take", "拿；花费；接受"], ["get", "得到；变得；理解"], ["go", "去；进行"], ["come", "来"],
+                  ["give", "给予"], ["keep", "保持"], ["leave", "离开；留下"], ["let", "让"],
+                  ["help", "帮助"], ["use", "使用"], ["need", "需要"], ["want", "想要"],
+                  ["wish / hope", "希望"], ["plan", "计划"], ["try", "尝试；努力"], ["start / begin", "开始"],
+                  ["end / finish", "结束，完成"], ["stop", "停止"], ["continue", "继续"], ["carry", "携带"],
+                  ["bring", "带来"], ["send", "发送"], ["receive", "收到"], ["find", "找到；发现"],
+                  ["look", "看；看起来"], ["see", "看见；明白"], ["watch", "观看"], ["hear", "听见"],
+                  ["listen", "听"], ["read", "阅读"], ["say", "说"], ["speak", "说（语言）"],
+                  ["talk", "交谈"], ["tell", "告诉；讲述"], ["ask", "询问；要求"], ["answer / reply", "回答，回复"],
+                  ["show", "展示；表明"], ["prove", "证明"], ["realize", "意识到"], ["understand", "理解"],
+                  ["know", "知道"], ["learn", "学习；得知"], ["remember", "记住"], ["forget", "忘记"],
+                  ["believe", "相信"], ["think", "认为；思考"], ["feel", "感觉"], ["seem / appear", "似乎，显得"],
+                  ["become / turn / grow", "变得"], ["change", "改变"], ["affect / influence", "影响"], ["mean", "意思是；意味着"],
+                  ["provide / offer", "提供"], ["support", "支持"], ["decide", "决定"], ["choose", "选择"],
+                  ["agree", "同意"], ["disagree", "不同意"], ["accept", "接受"], ["refuse", "拒绝"],
+                  ["prepare", "准备"], ["manage", "设法做成；管理"], ["fail", "失败"], ["succeed", "成功"]
+                ]
+              }
+            ]
+          },
+          {
+            id: "4.3",
+            title: "形容词",
+            sub: "选项里最爱换的那一层",
+            groups: [
+              {
+                name: "",
+                items: [
+                  ["important", "重要的"], ["necessary", "必要的"], ["possible / impossible", "可能 / 不可能"], ["likely", "可能的"],
+                  ["main / major", "主要的"], ["common", "普遍的"], ["usual", "通常的"], ["normal", "正常的"],
+                  ["special", "特别的"], ["different", "不同的"], ["same", "相同的"], ["similar", "相似的"],
+                  ["simple / easy", "简单，容易"], ["hard / difficult", "困难的"], ["clear / obvious", "清楚，明显"], ["true / real", "真实的"],
+                  ["right / correct", "正确的"], ["wrong", "错误的"], ["good / bad", "好 / 坏"], ["better / worse", "更好 / 更差"],
+                  ["best / worst", "最好 / 最差"], ["great / fine", "很棒"], ["useful / useless", "有用 / 无用"], ["helpful / harmful", "有益 / 有害"],
+                  ["safe / dangerous", "安全 / 危险"], ["enough", "足够的"], ["many / much", "许多"], ["some / any", "一些，任何"],
+                  ["all / whole", "全部"], ["both", "两者都"], ["each / every", "每一个"], ["other", "其他的"],
+                  ["another", "另一个"], ["more / less / fewer", "更多 / 更少"], ["most / fewest / least", "最多 / 最少"]
+                ]
+              }
+            ]
+          },
+          {
+            id: "4.4",
+            title: "副词",
+            sub: "语气与程度的微调，决定选项对错",
+            groups: [
+              {
+                name: "",
+                items: [
+                  ["very", "非常"], ["quite / rather", "相当"], ["too", "太"], ["so", "如此"],
+                  ["almost / nearly", "几乎"], ["hardly", "几乎不"], ["only / just", "仅仅，刚刚"], ["even", "甚至"],
+                  ["also / too / as well", "也"], ["either", "也（否定）"], ["again / once more", "再次"], ["here / there", "这里 / 那里"],
+                  ["out / in / up / down / away / back / forward", "方位副词"], ["together", "一起"], ["alone", "独自"], ["quickly / slowly", "快 / 慢"],
+                  ["suddenly", "突然"], ["soon", "很快"], ["now", "现在"], ["then", "那时"],
+                  ["yet", "还"], ["already", "已经"], ["still", "仍然"], ["besides", "此外"],
+                  ["instead", "相反"], ["otherwise", "否则"], ["especially", "尤其"], ["mainly / mostly", "主要地"]
+                ]
+              }
+            ]
+          },
+          {
+            id: "4.5",
+            title: "代词",
+            sub: "指代题的全部依据",
+            groups: [
+              {
+                name: "",
+                items: [
+                  ["I / me / my / mine", "我 / 我 / 我的 / 我的（名词性）"],
+                  ["you / your / yours", "你 / 你的 / 你的（名词性）"],
+                  ["he / him / his", "他 / 他 / 他的"],
+                  ["she / her / hers", "她 / 她 / 她的"],
+                  ["it / its", "它 / 它的"],
+                  ["we / us / our / ours", "我们 / 我们 / 我们的 / 我们的（名词性）"],
+                  ["they / them / their / theirs", "他们 / 他们 / 他们的 / 他们的（名词性）"],
+                  ["this / that / these / those", "这 / 那 / 这些 / 那些"],
+                  ["who / which / what", "谁 / 哪一个 / 什么"],
+                  ["one / ones", "一个 / 一些（替代前文名词）"],
+                  ["something / anything / nothing / everything", "某事 / 任何事 / 无事 / 一切"],
+                  ["someone / anyone / no one / everyone", "某人 / 任何人 / 没人 / 每人"]
+                ]
+              }
+            ]
+          },
+          {
+            id: "4.6",
+            title: "介词 & 连词",
+            sub: "长难句先抓这两类小词",
+            groups: [
+              {
+                name: "",
+                items: [
+                  ["in / on / at", "在……里 / 在……上 / 在……"],
+                  ["for / since / by / until", "为了，持续 / 自从 / 到……为止 / 直到"],
+                  ["before / after", "在……之前 / 在……之后"],
+                  ["with / without", "和……一起，带有 / 没有"],
+                  ["about / of / from / to", "关于 / ……的 / 从 / 到，朝"],
+                  ["into / onto / over / under", "进入 / 到……上 / 在……上方，超过 / 在……下方"],
+                  ["beside / behind / between / among", "在……旁边 / 在……后面 / 两者之间 / ……之中"],
+                  ["through / across / along", "穿过 / 横过 / 沿着"],
+                  ["except / besides", "除……外（不含） / 除……之外还"],
+                  ["and / but / or / so", "和 / 但是 / 或者 / 所以"],
+                  ["because / if / unless", "因为 / 如果 / 除非"],
+                  ["though / although", "虽然"],
+                  ["whether", "是否"],
+                  ["than", "比"],
+                  ["a / an / the / no / not", "一（个） / 一（个，元音前） / 这，那 / 没有 / 不"]
+                ]
+              }
+            ]
+          },
+          {
+            id: "4.7",
+            title: "通用高频短语",
+            sub: "完形与阅读的固定搭配",
+            groups: [
+              {
+                name: "",
+                items: [
+                  ["a lot of / lots of", "许多"], ["a number of", "许多"], ["a great deal of", "大量"], ["at least", "至少"],
+                  ["at most", "至多"], ["as soon as", "一……就"], ["as…as", "和……一样"], ["not as / so…as", "不如"],
+                  ["because of", "因为"], ["thanks to", "多亏"], ["instead of", "代替，而不是"], ["rather than", "而不是"],
+                  ["in order to / so as to", "为了"], ["so…that / such…that", "如此……以至于"], ["as a result", "结果"], ["for example / such as", "例如"],
+                  ["in fact", "事实上"], ["in general", "总的来说"], ["in short", "简而言之"], ["on the whole", "大体上"],
+                  ["on the contrary", "相反"], ["more or less", "或多或少"], ["by the way", "顺便说"], ["in this way", "用这种方式"],
+                  ["on one hand…on the other hand", "一方面……另一方面"]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ];
+    // Flatten items with unique IDs and metadata
+    const ALL_ITEMS = [];
+    const ITEM_MAP = new Map();
+
+    VOCAB_DATA.forEach(part => {
+      part.sections.forEach(sec => {
+        let secIndex = 0;
+        sec.groups.forEach(grp => {
+          grp.items.forEach(([en, zh]) => {
+            secIndex++;
+            const id = `${sec.id}_${secIndex}`;
+            const tipKey = en.toLowerCase().trim();
+            const tip = STUDY_TIPS[tipKey] || null;
+            const item = {
+              id,
+              partId: part.id,
+              partTitle: part.title,
+              secId: sec.id,
+              secTitle: sec.title,
+              groupName: grp.name,
+              en,
+              zh,
+              tip
+            };
+            ALL_ITEMS.push(item);
+            ITEM_MAP.set(id, item);
+          });
+        });
+      });
+    });
+
+    // App State
+    const STORAGE_KEY = "gaokao_vocab_state_v2";
+    const state = {
+      mastered: new Set(),
+      starred: new Set(),
+      revealed: new Set(),
+      collapsedSections: new Set(),
+      testMode: "normal", // normal | hide-zh | hide-en
+      filterMode: "all",  // all | unmastered | starred | tips
+      searchQuery: "",
+      accent: "en-US"
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.mastered)) parsed.mastered.forEach(id => ITEM_MAP.has(id) && state.mastered.add(id));
+        if (Array.isArray(parsed.starred)) parsed.starred.forEach(id => ITEM_MAP.has(id) && state.starred.add(id));
+        if (parsed.accent === "en-GB" || parsed.accent === "en-US") state.accent = parsed.accent;
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mastered: Array.from(state.mastered),
+          starred: Array.from(state.starred),
+          accent: state.accent
+        }));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hide");
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("show");
+        el.classList.add("hide");
+      }, 2400);
+    }
+
+    // Speech Synthesis Helper
+    function speakWord(enText) {
+      if (!("speechSynthesis" in window)) {
+        showToast("当前浏览器暂不支持语音朗读");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        // Clean slashes & parentheticals for natural reading
+        const clean = enText
+          .replace(/\(pl\.\s*([^)]+)\)/gi, "")
+          .replace(/\(that\)/gi, "")
+          .replace(/\(am\s*\/\s*is\s*\/\s*are\s*\/\s*was\s*\/\s*were\)/gi, "")
+          .replace(/…/g, " ")
+          .split("/")[0]
+          .trim();
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = state.accent;
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast("语音朗读启动失败");
+      }
+    }
+
+    // Parse POS prefix from Chinese definition for cleaner badge display
+    function formatZhHtml(zh) {
+      const match = zh.match(/^((?:[a-z]+\.\s*(?:\/\s*[a-z]+\.\s*)*)|短语\s+)(.+)$/i);
+      if (match) {
+        return `<span class="pos-badge inline-block text-[11px] font-medium px-1.5 py-0.5 rounded bg-[#f0ece3] text-[#6d6558] mr-1">${escapeHtml(match[1].trim())}</span><span>${escapeHtml(match[2])}</span>`;
+      }
+      return escapeHtml(zh);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Initial Render of Vocabulary DOM
+    function buildDOM() {
+      const root = document.getElementById("vocab-root");
+      document.getElementById("total-count-chip").textContent = `${ALL_ITEMS.length} 个词条`;
+
+      const htmlParts = VOCAB_DATA.map(part => {
+        let partTotal = 0;
+        const sectionsHtml = part.sections.map(sec => {
+          let secCount = 0;
+          let secIdx = 0;
+          const groupsHtml = sec.groups.map(grp => {
+            secCount += grp.items.length;
+            const cardsHtml = grp.items.map(([en, zh]) => {
+              secIdx++;
+              const id = `${sec.id}_${secIdx}`;
+              const item = ITEM_MAP.get(id);
+              const hasTip = Boolean(item.tip);
+
+              return `
+                <article class="vocab-card p-3 flex flex-col justify-between cursor-pointer select-none" data-id="${id}">
+                  <div>
+                    <div class="flex items-start justify-between gap-1.5">
+                      <div class="en-blur-target font-semibold text-[14.5px] leading-snug text-[#1e2421] break-words transition-all duration-150">
+                        ${escapeHtml(en)}
+                      </div>
+                      <div class="card-actions flex items-center gap-0.5 shrink-0 -mt-0.5 -mr-1">
+                        <button type="button" data-action="speak" data-id="${id}" title="朗读发音"
+                          class="p-1 rounded hover:bg-[#e9f2ec] text-[#5c6660] hover:text-[#1b4332] text-xs cursor-pointer">🔊</button>
+                        <button type="button" data-action="star" data-id="${id}" title="加入/移出生词本"
+                          class="star-btn p-1 rounded hover:bg-[#fdf6e9] text-[#b8b2a6] hover:text-[#c9963b] text-xs cursor-pointer">☆</button>
+                        <button type="button" data-action="master" data-id="${id}" title="标记已掌握"
+                          class="master-btn p-1 rounded hover:bg-[#e9f2ec] text-[#b8b2a6] hover:text-[#1b4332] text-xs cursor-pointer">✓</button>
+                      </div>
+                    </div>
+                    <div class="zh-blur-target text-[13px] text-[#5c6660] mt-1.5 leading-snug transition-all duration-150">
+                      ${formatZhHtml(zh)}
+                    </div>
+                  </div>
+                  ${hasTip ? `
+                    <div class="mt-2 pt-1.5 border-t border-dashed border-[#ece7dc]">
+                      <button type="button" data-action="toggle-tip" data-id="${id}"
+                        class="tip-toggle-btn text-[11px] font-medium px-2 py-0.5 rounded bg-[#fdf6e9] text-[#9a6b19] border border-[#ebd7b0] hover:bg-[#faecd1] cursor-pointer">
+                        考点 / 熟词生义 ▾
+                      </button>
+                      <div class="tip-panel hidden mt-1.5 text-[11.5px] leading-relaxed text-[#6b5326] bg-[#fdfaf2] p-2 rounded-lg border border-[#f1e2c4]">
+                        ${escapeHtml(item.tip)}
+                      </div>
+                    </div>
+                  ` : ""}
+                </article>
+              `;
+            }).join("");
+
+            return `
+              <div class="mb-5 last:mb-0">
+                ${grp.name ? `
+                  <h4 class="text-xs sm:text-sm font-semibold text-[#8a6016] flex items-center gap-1.5 mb-2.5">
+                    <span class="text-[#c9963b]">◆</span>
+                    <span>${escapeHtml(grp.name)}</span>
+                  </h4>
+                ` : ""}
+                <div class="vocab-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                  ${cardsHtml}
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          partTotal += secCount;
+          const themeSentencesHtml = sec.themeSentences ? `
+            <div class="mt-5 p-3.5 rounded-xl bg-[#e9f2ec]/70 border border-[#cde0d4]">
+              <div class="text-xs font-semibold text-[#1b4332] mb-2">主旨短句 · 可直接套用</div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                ${sec.themeSentences.map(([en, zh]) => `
+                  <div class="bg-white/85 rounded-lg px-3 py-2 border border-[#dce8e0]">
+                    <div class="text-xs font-semibold text-[#1b4332]">${escapeHtml(en)}</div>
+                    <div class="text-xs text-[#5c6660] mt-0.5">${escapeHtml(zh)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : "";
+
+          return `
+            <div class="section-block mb-8 last:mb-0" data-sec-id="${sec.id}">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3.5 border-b border-[#e5e1d8]">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-[#e9f2ec] text-[#1b4332]">${escapeHtml(sec.id)}</span>
+                  <h3 class="font-serif-title text-base sm:text-lg font-bold text-[#1e2421]">${escapeHtml(sec.title)}</h3>
+                  <span class="text-xs text-[#5c6660] hidden sm:inline">— ${escapeHtml(sec.sub)}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="sec-count-badge text-xs text-[#5c6660] font-medium">${secCount} 词</span>
+                  <button type="button" data-action="toggle-sec" data-sec-id="${sec.id}"
+                    class="no-print sec-collapse-btn text-xs px-2 py-0.5 rounded border border-[#dcd6c8] bg-white hover:bg-[#f4f1ea] text-[#5c6660] cursor-pointer">
+                    收起
+                  </button>
+                </div>
+              </div>
+              <p class="text-xs text-[#5c6660] mb-3 sm:hidden">${escapeHtml(sec.sub)}</p>
+              <div class="section-body">
+                ${groupsHtml}
+                ${themeSentencesHtml}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <section id="${part.id}" class="part-block scroll-mt-28" data-part-id="${part.id}">
+            <div class="mb-5">
+              <div class="flex items-baseline gap-2.5 flex-wrap">
+                <span class="text-xs font-bold tracking-widest text-[#c9963b]">${part.num}</span>
+                <h2 class="font-serif-title text-xl sm:text-2xl font-bold text-[#1b4332]">${escapeHtml(part.title)}</h2>
+                <span class="text-xs text-[#5c6660]">(${partTotal} 词)</span>
+              </div>
+              <p class="text-xs sm:text-sm text-[#5c6660] mt-1">${escapeHtml(part.desc)}</p>
+            </div>
+            ${sectionsHtml}
+          </section>
+        `;
+      }).join("");
+
+      root.innerHTML = htmlParts;
+    }
+
+    // Sync UI with State
+    function syncUI() {
+      const q = state.searchQuery.trim().toLowerCase();
+      let visibleCount = 0;
+
+      // Body test mode class
+      document.body.classList.remove("mode-hide-zh", "mode-hide-en");
+      if (state.testMode === "hide-zh") document.body.classList.add("mode-hide-zh");
+      if (state.testMode === "hide-en") document.body.classList.add("mode-hide-en");
+
+      const rehideBtn = document.getElementById("rehide-btn");
+      if (state.testMode === "normal") {
+        rehideBtn.classList.add("hidden");
+      } else {
+        rehideBtn.classList.remove("hidden");
+      }
+
+      // Cards
+      document.querySelectorAll(".vocab-card").forEach(card => {
+        const id = card.dataset.id;
+        const item = ITEM_MAP.get(id);
+        const isMastered = state.mastered.has(id);
+        const isStarred = state.starred.has(id);
+        const isRevealed = state.revealed.has(id);
+
+        card.classList.toggle("is-mastered", isMastered);
+        card.classList.toggle("is-starred", isStarred);
+        card.classList.toggle("is-revealed", isRevealed);
+
+        const starBtn = card.querySelector(".star-btn");
+        starBtn.textContent = isStarred ? "★" : "☆";
+        starBtn.classList.toggle("text-[#c9963b]", isStarred);
+        starBtn.classList.toggle("text-[#b8b2a6]", !isStarred);
+
+        const masterBtn = card.querySelector(".master-btn");
+        masterBtn.classList.toggle("text-[#1b4332]", isMastered);
+        masterBtn.classList.toggle("font-bold", isMastered);
+        masterBtn.classList.toggle("bg-[#e9f2ec]", isMastered);
+        masterBtn.classList.toggle("text-[#b8b2a6]", !isMastered);
+
+        let show = true;
+        if (state.filterMode === "unmastered" && isMastered) show = false;
+        if (state.filterMode === "starred" && !isStarred) show = false;
+        if (state.filterMode === "tips" && !item.tip) show = false;
+
+        if (show && q) {
+          const hay = `${item.en} ${item.zh} ${item.tip || ""}`.toLowerCase();
+          if (!hay.includes(q)) show = false;
+        }
+
+        card.classList.toggle("is-hidden-by-filter", !show);
+        if (show) visibleCount++;
+      });
+
+      // Hide empty sections & parts
+      document.querySelectorAll(".section-block").forEach(secEl => {
+        const secId = secEl.dataset.secId;
+        const allCards = secEl.querySelectorAll(".vocab-card");
+        const visibleCards = secEl.querySelectorAll(".vocab-card:not(.is-hidden-by-filter)");
+        secEl.classList.toggle("hidden", visibleCards.length === 0);
+
+        const countBadge = secEl.querySelector(".sec-count-badge");
+        if (visibleCards.length === allCards.length) {
+          countBadge.textContent = `${allCards.length} 词`;
+        } else {
+          countBadge.textContent = `${visibleCards.length} / ${allCards.length} 词`;
+        }
+
+        const isCollapsed = state.collapsedSections.has(secId);
+        const bodyEl = secEl.querySelector(".section-body");
+        const colBtn = secEl.querySelector(".sec-collapse-btn");
+        bodyEl.classList.toggle("hidden", isCollapsed);
+        bodyEl.classList.toggle("is-collapsed", isCollapsed);
+        colBtn.textContent = isCollapsed ? "展开" : "收起";
+      });
+
+      document.querySelectorAll(".part-block").forEach(partEl => {
+        const visibleSecs = partEl.querySelectorAll(".section-block:not(.hidden)");
+        partEl.classList.toggle("hidden", visibleSecs.length === 0);
+      });
+
+      // Empty state
+      document.getElementById("empty-state").classList.toggle("hidden", visibleCount > 0);
+
+      // Progress & counts
+      const total = ALL_ITEMS.length;
+      const masteredCount = state.mastered.size;
+      const pct = total ? Math.round((masteredCount / total) * 100) : 0;
+      document.getElementById("progress-text").textContent = `${masteredCount} / ${total} 词 (${pct}%)`;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+      document.getElementById("starred-count").textContent = state.starred.size;
+
+      const matchLabel = document.getElementById("match-count-label");
+      if (state.filterMode !== "all" || q) {
+        matchLabel.textContent = `当前显示 ${visibleCount} 词`;
+      } else {
+        matchLabel.textContent = "";
+      }
+
+      document.getElementById("accent-toggle-btn").textContent = state.accent === "en-US" ? "美音 US" : "英音 UK";
+    }
+
+    // Copy Full Text
+    function copyFullText() {
+      const lines = ["高考英语阅读核心词汇总表（共 " + ALL_ITEMS.length + " 词）\n"];
+      VOCAB_DATA.forEach(part => {
+        lines.push(`\n=== ${part.num} ${part.title} ===\n${part.desc}`);
+        part.sections.forEach(sec => {
+          lines.push(`\n【${sec.id} ${sec.title}】${sec.sub}`);
+          sec.groups.forEach(grp => {
+            if (grp.name) lines.push(`◆ ${grp.name}`);
+            grp.items.forEach(([en, zh]) => {
+              lines.push(`${en}  —  ${zh}`);
+            });
+          });
+          if (sec.themeSentences) {
+            lines.push("主旨短句：");
+            sec.themeSentences.forEach(([en, zh]) => lines.push(`- ${en}：${zh}`));
+          }
+        });
+      });
+      const text = lines.join("\n");
+
+      const finish = () => showToast(`已复制全文，共 ${text.length} 字符，可直接粘贴到文档`);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(finish).catch(() => fallbackCopy(text, finish));
+      } else {
+        fallbackCopy(text, finish);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        cb();
+      } catch (e) {
+        showToast("复制失败，请手动全选复制");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Export CSV (Excel & Anki compatible)
+    function exportCSV() {
+      const rows = [["章节", "小节", "二级分类", "英文", "中文释义", "是否已掌握", "是否生词", "考点提示"]];
+      ALL_ITEMS.forEach(item => {
+        rows.push([
+          item.partTitle,
+          `${item.secId} ${item.secTitle}`,
+          item.groupName || "",
+          item.en,
+          item.zh,
+          state.mastered.has(item.id) ? "是" : "否",
+          state.starred.has(item.id) ? "★" : "",
+          item.tip || ""
+        ]);
+      });
+      const csvContent = "\uFEFF" + rows.map(r =>
+        r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(",")
+      ).join("\r\n");
+
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "高考英语阅读核心词汇总表.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("已导出 CSV 词表（可直接用 Excel 或导入 Anki）");
+    }
+
+    // Quiz Logic
+    const quiz = {
+      items: [],
+      index: 0,
+      known: 0
+    };
+
+    function openQuizModal() {
+      document.getElementById("quiz-modal").classList.remove("hidden");
+      document.getElementById("quiz-setup").classList.remove("hidden");
+      document.getElementById("quiz-active").classList.add("hidden");
+      document.getElementById("quiz-result").classList.add("hidden");
+    }
+
+    function startQuiz(scope) {
+      let pool = scope === "weak"
+        ? ALL_ITEMS.filter(it => !state.mastered.has(it.id) || state.starred.has(it.id))
+        : [...ALL_ITEMS];
+
+      if (pool.length === 0) {
+        showToast("你已掌握全部词条！已为你切换为全词库抽查");
+        pool = [...ALL_ITEMS];
+      }
+
+      // Fisher-Yates shuffle
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      quiz.items = pool.slice(0, Math.min(20, pool.length));
+      quiz.index = 0;
+      quiz.known = 0;
+
+      document.getElementById("quiz-setup").classList.add("hidden");
+      document.getElementById("quiz-result").classList.add("hidden");
+      document.getElementById("quiz-active").classList.remove("hidden");
+      renderQuizCard();
+    }
+
+    function renderQuizCard() {
+      const item = quiz.items[quiz.index];
+      const total = quiz.items.length;
+      document.getElementById("quiz-counter").textContent = `第 ${quiz.index + 1} / ${total} 题`;
+      document.getElementById("quiz-section-tag").textContent = `${item.secId} ${item.secTitle}`;
+      document.getElementById("quiz-progress").style.width = `${Math.round(((quiz.index + 1) / total) * 100)}%`;
+      document.getElementById("quiz-en").textContent = item.en;
+      document.getElementById("quiz-zh").textContent = item.zh;
+
+      const tipEl = document.getElementById("quiz-tip");
+      if (item.tip) {
+        tipEl.textContent = item.tip;
+        tipEl.classList.remove("hidden");
+      } else {
+        tipEl.classList.add("hidden");
+      }
+
+      document.getElementById("quiz-zh-box").classList.add("hidden");
+      document.getElementById("quiz-reveal-btn").classList.remove("hidden");
+    }
+
+    function nextQuizStep(isKnown) {
+      const item = quiz.items[quiz.index];
+      if (isKnown) {
+        quiz.known++;
+        state.mastered.add(item.id);
+      } else {
+        state.starred.add(item.id);
+        state.mastered.delete(item.id);
+      }
+      saveState();
+      syncUI();
+
+      quiz.index++;
+      if (quiz.index >= quiz.items.length) {
+        document.getElementById("quiz-active").classList.add("hidden");
+        document.getElementById("quiz-result").classList.remove("hidden");
+        document.getElementById("quiz-score-text").textContent = `${quiz.known} / ${quiz.items.length}`;
+        const unknownCount = quiz.items.length - quiz.known;
+        document.getElementById("quiz-summary-text").textContent =
+          unknownCount > 0
+            ? `已将 ${unknownCount} 个不熟词条自动加入“生词本 ★”，可在主界面筛选集中复习。`
+            : "本轮全部认识，状态极佳！";
+      } else {
+        renderQuizCard();
+      }
+    }
+
+    // Event Wiring
+    function initEvents() {
+      // Card event delegation
+      document.getElementById("vocab-root").addEventListener("click", e => {
+        const actionBtn = e.target.closest("[data-action]");
+        if (actionBtn) {
+          e.stopPropagation();
+          const action = actionBtn.dataset.action;
+          const id = actionBtn.dataset.id;
+
+          if (action === "speak") {
+            speakWord(ITEM_MAP.get(id).en);
+          } else if (action === "star") {
+            if (state.starred.has(id)) {
+              state.starred.delete(id);
+            } else {
+              state.starred.add(id);
+            }
+            saveState();
+            syncUI();
+          } else if (action === "master") {
+            if (state.mastered.has(id)) {
+              state.mastered.delete(id);
+            } else {
+              state.mastered.add(id);
+            }
+            saveState();
+            syncUI();
+          } else if (action === "toggle-tip") {
+            const card = actionBtn.closest(".vocab-card");
+            const panel = card.querySelector(".tip-panel");
+            const isHidden = panel.classList.toggle("hidden");
+            actionBtn.textContent = isHidden ? "考点 / 熟词生义 ▾" : "收起考点 ▴";
+          } else if (action === "toggle-sec") {
+            const secId = actionBtn.dataset.secId;
+            if (state.collapsedSections.has(secId)) {
+              state.collapsedSections.delete(secId);
+            } else {
+              state.collapsedSections.add(secId);
+            }
+            syncUI();
+          }
+          return;
+        }
+
+        // Click card body in self-test mode to toggle reveal
+        const card = e.target.closest(".vocab-card");
+        if (card && state.testMode !== "normal") {
+          const id = card.dataset.id;
+          if (state.revealed.has(id)) {
+            state.revealed.delete(id);
+          } else {
+            state.revealed.add(id);
+          }
+          card.classList.toggle("is-revealed", state.revealed.has(id));
+        }
+      });
+
+      // Search
+      const searchInput = document.getElementById("search-input");
+      const clearBtn = document.getElementById("search-clear-btn");
+      searchInput.addEventListener("input", () => {
+        state.searchQuery = searchInput.value;
+        clearBtn.classList.toggle("hidden", !searchInput.value);
+        syncUI();
+      });
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        state.searchQuery = "";
+        clearBtn.classList.add("hidden");
+        syncUI();
+      });
+
+      // Filter buttons
+      document.getElementById("filter-group").addEventListener("click", e => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        state.filterMode = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          const active = b === btn;
+          b.classList.toggle("bg-[#1b4332]", active);
+          b.classList.toggle("text-white", active);
+          b.classList.toggle("border-[#1b4332]", active);
+          b.classList.toggle("bg-white", !active);
+          b.classList.toggle("text-[#49544e]", !active);
+          b.classList.toggle("border-[#d9d4c9]", !active);
+        });
+        syncUI();
+      });
+
+      // Empty state reset
+      document.getElementById("empty-reset-btn").addEventListener("click", () => {
+        searchInput.value = "";
+        state.searchQuery = "";
+        clearBtn.classList.add("hidden");
+        state.filterMode = "all";
+        document.querySelector('.filter-btn[data-filter="all"]').click();
+      });
+
+      // Test mode buttons
+      document.getElementById("test-mode-group").addEventListener("click", e => {
+        const btn = e.target.closest(".mode-btn");
+        if (!btn) return;
+        state.testMode = btn.dataset.mode;
+        state.revealed.clear();
+        document.querySelectorAll(".mode-btn").forEach(b => {
+          const active = b === btn;
+          b.classList.toggle("bg-[#1b4332]", active);
+          b.classList.toggle("text-white", active);
+          b.classList.toggle("font-medium", active);
+          b.classList.toggle("text-[#49544e]", !active);
+        });
+        syncUI();
+        if (state.testMode !== "normal") {
+          showToast("自测模式已开启：点击任意词卡即可单独揭晓答案");
+        }
+      });
+
+      // Rehide all
+      document.getElementById("rehide-btn").addEventListener("click", () => {
+        state.revealed.clear();
+        syncUI();
+        showToast("已重新遮挡全部词卡");
+      });
+
+      // Accent toggle
+      document.getElementById("accent-toggle-btn").addEventListener("click", () => {
+        state.accent = state.accent === "en-US" ? "en-GB" : "en-US";
+        saveState();
+        syncUI();
+        showToast(state.accent === "en-US" ? "已切换为美式发音 (US)" : "已切换为英式发音 (UK)");
+      });
+
+      // Collapse fully mastered sections
+      document.getElementById("collapse-mastered-btn").addEventListener("click", () => {
+        let count = 0;
+        VOCAB_DATA.forEach(p => p.sections.forEach(sec => {
+          let total = 0, mastered = 0;
+          let idx = 0;
+          sec.groups.forEach(g => g.items.forEach(() => {
+            idx++;
+            total++;
+            if (state.mastered.has(`${sec.id}_${idx}`)) mastered++;
+          }));
+          if (total > 0 && mastered === total) {
+            state.collapsedSections.add(sec.id);
+            count++;
+          }
+        }));
+        syncUI();
+        showToast(count > 0 ? `已折叠 ${count} 个全部掌握的小节` : "暂无全部掌握的小节");
+      });
+
+      // Reset progress (double-click safety via toast/confirm state)
+      let resetConfirmArmed = false;
+      document.getElementById("reset-progress-btn").addEventListener("click", () => {
+        if (!resetConfirmArmed) {
+          resetConfirmArmed = true;
+          showToast("再次点击“重置进度”将清空已掌握和生词标记");
+          setTimeout(() => { resetConfirmArmed = false; }, 3500);
+          return;
+        }
+        resetConfirmArmed = false;
+        state.mastered.clear();
+        state.starred.clear();
+        saveState();
+        syncUI();
+        showToast("学习进度已重置");
+      });
+
+      // Copy & CSV
+      document.getElementById("copy-all-btn").addEventListener("click", copyFullText);
+      document.getElementById("export-csv-btn").addEventListener("click", exportCSV);
+
+      // Print Modal
+      document.getElementById("print-menu-btn").addEventListener("click", () => {
+        document.getElementById("print-modal").classList.remove("hidden");
+      });
+      document.getElementById("print-close-btn").addEventListener("click", () => {
+        document.getElementById("print-modal").classList.add("hidden");
+      });
+      document.querySelectorAll(".print-exec-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const mode = btn.dataset.printMode;
+          document.body.classList.remove("print-unmastered", "print-dictation");
+          if (mode === "unmastered") document.body.classList.add("print-unmastered");
+          if (mode === "dictation") document.body.classList.add("print-dictation");
+          document.getElementById("print-modal").classList.add("hidden");
+          setTimeout(() => window.print(), 120);
+        });
+      });
+
+      // Quiz Modal
+      document.getElementById("quiz-open-btn").addEventListener("click", openQuizModal);
+      document.getElementById("quiz-close-btn").addEventListener("click", () => {
+        document.getElementById("quiz-modal").classList.add("hidden");
+      });
+      document.getElementById("quiz-done-btn").addEventListener("click", () => {
+        document.getElementById("quiz-modal").classList.add("hidden");
+      });
+      document.getElementById("quiz-retry-btn").addEventListener("click", openQuizModal);
+      document.querySelectorAll(".quiz-start-btn").forEach(btn => {
+        btn.addEventListener("click", () => startQuiz(btn.dataset.quizScope));
+      });
+      document.getElementById("quiz-reveal-btn").addEventListener("click", () => {
+        document.getElementById("quiz-zh-box").classList.remove("hidden");
+        document.getElementById("quiz-reveal-btn").classList.add("hidden");
+      });
+      document.getElementById("quiz-speak-btn").addEventListener("click", () => {
+        speakWord(quiz.items[quiz.index].en);
+      });
+      document.getElementById("quiz-know-btn").addEventListener("click", () => nextQuizStep(true));
+      document.getElementById("quiz-dont-know-btn").addEventListener("click", () => nextQuizStep(false));
+
+      // Scroll Spy for Sticky Nav
+      const partEls = Array.from(document.querySelectorAll(".part-block"));
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY + 140;
+        let current = "part1";
+        for (const el of partEls) {
+          if (!el.classList.contains("hidden") && el.offsetTop <= y) {
+            current = el.id;
+          }
+        }
+        document.querySelectorAll("#part-nav .nav-pill").forEach(a => {
+          a.classList.toggle("active", a.dataset.part === current);
+        });
+      }, { passive: true });
+    }
+
+    // Init
+    loadState();
+    buildDOM();
+    initEvents();
+    syncUI();
+  </script>
+</body>
+</html>
